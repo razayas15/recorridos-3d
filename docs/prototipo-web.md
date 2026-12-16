@@ -33,3 +33,11 @@ python -m http.server 8000
 - Nada inventado: precios, reseñas y datos que no estén en la web pública de Distefano quedan "a confirmar".
 - Todo lo generado con IA o modelado se marca como **imagen ilustrativa**.
 - Es una maqueta no oficial (`noindex`) para mostrarle a la inmobiliaria; no se publica como su web.
+
+## Publicación (Cloudflare Pages)
+
+- URL de prueba: https://recorridos-3d.pages.dev (proyecto `recorridos-3d` en la cuenta personal de Cloudflare de Rama).
+- Conectado al repo: cada push a la rama de producción se publica solo, sin comando de compilación. Directorio de salida: `web`.
+- Rama de producción hoy: `claude/project-thread-a7yqwq`. Cuando se mergee el PR, cambiarla a `main` en Configuración → Compilaciones.
+- No se indexa: `<meta name="robots" content="noindex, nofollow">`, cabecera `X-Robots-Tag` en `web/_headers` y `web/robots.txt` con `Disallow: /`. Por eso Lighthouse da 66 en SEO: el único punto que falla es "la página no se puede indexar", que es a propósito.
+- PageSpeed (16/12/2026, celular): inicio 95 rendimiento · 96 accesibilidad · 100 buenas prácticas; ficha 78 · 100 · 100.
