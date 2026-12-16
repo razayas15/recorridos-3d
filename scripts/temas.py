@@ -423,7 +423,7 @@ def pagina_obra(c):
     contacto = "".join(contacto)
     destino = ' target="_blank" rel="noopener"' if c.get("whatsapp") else ""
 
-    return head(c, "obra", ["archivo-var.woff2"], c["colores"]["claro"], "../img/render-general-hoy.webp") + f'''
+    return head(c, "obra", ["archivo-var.woff2"], c["colores"]["claro"], "../img/render-general-hoy-2.webp") + f'''
 <body data-cliente="{e(c['slug'])}" class="tema-obra">
   <a class="visually-hidden" href="#proyecto">Saltar al contenido</a>
 
@@ -447,8 +447,8 @@ def pagina_obra(c):
     <section class="o-portada" data-portada data-tema="claro" data-obra>
       <div class="o-pin">
         <div class="o-render">
-          <img class="o-hoy" src="../img/render-general-hoy.webp" alt="Modelo 3D de la obra en ladrillo, sin terminar" width="1600" height="1000" fetchpriority="high">
-          <img class="o-fin" src="../img/render-general-fin.webp" alt="El mismo modelo 3D terminado y amoblado" width="1600" height="1000">
+          <img class="o-hoy" src="../img/render-general-hoy-2.webp" alt="Modelo 3D de la obra en ladrillo, sin terminar" width="1600" height="1000" fetchpriority="high">
+          <img class="o-fin" src="../img/render-general-fin-2.webp" alt="El mismo modelo 3D terminado y amoblado" width="1600" height="1000">
           <span class="o-corte" aria-hidden="true"></span>
         </div>
         <div class="o-copy">
@@ -487,7 +487,7 @@ def pagina_obra(c):
       <div class="o-fotos">
         <figure class="o-f1" data-escala><img loading="lazy" src="../img/obra-living-1.webp" alt="Living en obra, ladrillo a la vista"></figure>
         <figure class="o-f2" data-escala><img loading="lazy" src="../img/obra-dormitorio.webp" alt="Dormitorio en obra"></figure>
-        <figure class="o-f3" data-escala><img loading="lazy" src="../img/render-living-fin.webp" alt="Living terminado, modelo 3D ilustrativo"><figcaption class="o-mono">Terminado · 3D</figcaption></figure>
+        <figure class="o-f3" data-escala><img loading="lazy" src="../img/render-living-fin-2.webp" alt="Living terminado, modelo 3D ilustrativo"><figcaption class="o-mono">Terminado · 3D</figcaption></figure>
         <figure class="o-f4" data-escala><img loading="lazy" src="../img/obra-living-3.webp" alt="Estructura de techo en obra"></figure>
       </div>
       <p class="o-pend">Unidad de demostración: acá van las obras propias, con su recorrido 3D.</p>
