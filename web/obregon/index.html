@@ -6,19 +6,34 @@
   <title>Obregón Inmobiliaria · Pinamar (prototipo)</title>
   <meta name="description" content="Casas, departamentos y lotes en Pinamar, Cariló y Costa Esmeralda. Ahora con recorridos 3D y video vertical de cada propiedad, para decidir desde el celular.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0f1725">
+  <meta name="theme-color" content="#cfe6e7">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Obregón Inmobiliaria">
   <meta property="og:description" content="Casas, departamentos y lotes en Pinamar, Cariló y Costa Esmeralda. Ahora con recorridos 3D y video vertical de cada propiedad, para decidir desde el celular.">
-  <link rel="preload" href="../fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../fonts/fira-sans-200.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://static.tokkobroker.com" crossorigin>
+  <link rel="preload" href="../fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="https://static.tokkobroker.com/pictures/6978740_19997768908372222765238808696517375288783326917900927184761475233973668375709.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tema-cielo.css">
   <style>
     /* Marca de Obregón Inmobiliaria: colores relevados de inmobiliariaobregon.com.ar (16/12/2026) */
     :root { --navy: #0f1725; --navy-2: #172235; --navy-3: #22304a; --red: #03898e; --red-2: #04a3a9; --cream: #f4f7f7; --hl: #04a3a9; }
   </style>
+  <script>
+    // Animación de entrada: una vez por sesión y nunca con "reducir movimiento".
+    (function () {
+      try {
+        var q = location.search;
+        var ya = sessionStorage.getItem("intro-obregon");
+        if (q.indexOf("sinintro") > -1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (ya && q.indexOf("intro") < 0) return;
+        document.documentElement.classList.add("con-intro");
+        sessionStorage.setItem("intro-obregon", "1");
+      } catch (e) {}
+    })();
+  </script>
   <script type="importmap">
     {
       "imports": {
@@ -30,105 +45,140 @@
     }
   </script>
 </head>
-<body data-cliente="obregon">
-  <a class="visually-hidden" href="#destacadas">Saltar al contenido</a>
+<body data-cliente="obregon" class="tema-cielo">
+  <a class="visually-hidden" href="#propiedades">Saltar al contenido</a>
 
-  <div class="topbar">
-    <a href="tel:+542254594396">+54 2254 59-4396</a>
-    <a class="hide-sm" href="mailto:rodrigo@obregon.com.ar">rodrigo@obregon.com.ar</a>
-    <a class="hide-sm" href="https://www.inmobiliariaobregon.com.ar" target="_blank" rel="noopener">Web actual</a>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-cielo"></div>
+    <div class="intro-marca"><span style="--i:0">O</span><span style="--i:1">B</span><span style="--i:2">R</span><span style="--i:3">E</span><span style="--i:4">G</span><span style="--i:5">Ó</span><span style="--i:6">N</span></div>
+    <div class="intro-pie"><span>Pinamar</span><span class="intro-num" data-intro-num>000</span></div>
   </div>
 
-  <header class="header" data-tema="noche">
+  <header class="header" data-tema="claro">
     <a class="logo" href="./" aria-label="Obregón Inmobiliaria, inicio">
       <img src="https://zzmjctinvckntinqvnze.supabase.co/storage/v1/object/public/property-images/e3168fb5-5459-4b5f-b6d1-7b129ea62c95/1774027274858-otloqmxi.png" alt="Obregón Inmobiliaria" width="150" height="40">
-      <span>Servicios inmobiliarios</span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Principal">
-      <a href="#destacadas">Propiedades</a>
-      <a href="#recorridos">Recorridos 3D</a>
+      <a href="#propiedades">Propiedades</a>
+      <a href="#recorridos">3D</a>
       <a href="#video">Video</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" data-portada data-tema="noche">
-      <div class="hero-copy">
-        <span class="eyebrow reveal in">Pinamar · Costa Esmeralda · 12 años en la Costa</span>
-        <h1 class="reveal in">Tu casa en la Costa,<br><strong>recorrida antes de viajar.</strong></h1>
-        <p class="lead reveal in" data-delay="1">Casas, departamentos y lotes en Pinamar, Cariló y Costa Esmeralda. Ahora con recorridos 3D y video vertical de cada propiedad, para decidir desde el celular.</p>
-        <div class="reveal in hero-ctas" data-delay="2">
-          <a class="btn btn-red" href="https://www.inmobiliariaobregon.com.ar/buscar?destacadas=1" target="_blank" rel="noopener">Ver propiedades</a>
-          <a class="btn btn-ghost" href="../tour">Recorrer un ejemplo en 3D</a>
-        </div>
+    <section class="c-portada" data-portada data-tema="claro">
+      <div class="c-cielo" aria-hidden="true"></div>
+      <h1 class="c-titulo"><span class="c-l1">Tu casa</span><span class="c-l2">en la Costa.</span></h1>
+      <div class="c-casa" data-subir>
+        <img src="https://static.tokkobroker.com/pictures/6978740_19997768908372222765238808696517375288783326917900927184761475233973668375709.jpg" alt="Casa de 4 dormitorios con pileta en Costa Esmeralda · Barrio Deportivo" fetchpriority="high" width="1200" height="800">
       </div>
-      <div class="hero-stack" aria-hidden="true">
-        <figure class="f1" data-speed="0.10"><img src="https://static.tokkobroker.com/pictures/6978740_19997768908372222765238808696517375288783326917900927184761475233973668375709.jpg" alt=""><figcaption>Costa Esmeralda</figcaption></figure>
-        <figure class="f2" data-speed="-0.06"><img src="https://static.tokkobroker.com/pictures/69633601194201806048242515684712536222207399273312444443904105587594946910686.jpg" alt=""><figcaption>Golf</figcaption></figure>
-        <figure class="f3" data-speed="0.16"><img src="../img/obra-living-2.webp" alt=""><figcaption>Demo · 3D</figcaption></figure>
-        <a class="badge-3d" href="../tour" tabindex="-1">Recorrer<br>en 3D</a>
+      <div class="c-abajo">
+        <p class="c-bajada">Casas, departamentos y lotes en Pinamar, Cariló y Costa Esmeralda. Ahora con recorridos 3D y video vertical de cada propiedad, para decidir desde el celular.</p>
+        <a class="c-btn3d" href="../tour"><span>Recorrer<br>en 3D</span></a>
       </div>
-      <div class="scroll-hint"><i></i>Deslizá</div>
+      <span class="c-dato c-dato-1">Pinamar · Costa Esmeralda · 12 años en la Costa</span>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track"><span>Venta</span><b>✦</b><span>Alquiler temporario</span><b>✦</b><span>Tasaciones</span><b>✦</b><span>Costa Esmeralda</span><b>✦</b><span>Cariló</span><b>✦</b><span>Recorridos 3D</span><b>✦</b><span>Video vertical</span><b>✦</b><span>Venta</span><b>✦</b><span>Alquiler temporario</span><b>✦</b><span>Tasaciones</span><b>✦</b><span>Costa Esmeralda</span><b>✦</b><span>Cariló</span><b>✦</b><span>Recorridos 3D</span><b>✦</b><span>Video vertical</span><b>✦</b></div>
-    </div>
-
-    <section class="section section-claro" data-tema="claro">
+    <section class="section c-frase" data-tema="claro">
       <p class="enunciado">Doce años vendiendo y alquilando en la Costa. Ahora cada propiedad se puede recorrer en 3D y compartir como video antes de viajar a verla.</p>
+      <ul class="c-zonas"><li>Pinamar</li><li>Cariló</li><li>Valeria del Mar</li><li>Costa Esmeralda</li></ul>
     </section>
 
-    <section class="section section-claro" id="destacadas" data-tema="claro">
-      <div class="section-head">
-        <div>
-          <span class="index-num">01 · Destacadas</span>
-          <h2 class="reveal">Propiedades<br><strong>destacadas</strong></h2>
-        </div>
-        <p class="reveal" data-delay="1">Una selección de la cartera publicada hoy. Cada ficha abre en la web actual de la inmobiliaria; la marcada como demo muestra cómo se vería con recorrido 3D.</p>
+    <section class="section c-props" id="propiedades" data-tema="claro">
+      <div class="c-cabeza">
+        <span class="index-num">01 · Propiedades</span>
+        <h2 class="reveal">Elegidas<br><em>esta semana</em></h2>
+        <a class="ficha-link" href="https://www.inmobiliariaobregon.com.ar/buscar?destacadas=1" target="_blank" rel="noopener">Ver todas <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="editorial">
-        <a class="card c1 reveal-mask" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-con-4-dormitorios-en-costa-esmeralda-con-pileta-barrio-deportivo" target="_blank" rel="noopener">
-          <span class="tag">Venta</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/6978740_19997768908372222765238808696517375288783326917900927184761475233973668375709.jpg" alt="Casa de 4 dormitorios con pileta en Costa Esmeralda · Barrio Deportivo"></div>
-          <div class="meta"><div><span class="zone">Costa Esmeralda · Barrio Deportivo</span><h3>Casa de 4 dormitorios con pileta</h3><span class="specs">Costa Esmeralda</span></div><span class="price">USD 280.000</span></div>
-        </a>
-        <a class="card c2 reveal-mask" href="../tour" data-delay="1">
-          <span class="tag red">Demo · 3D</span>
-          <div class="media"><img loading="lazy" src="../img/obra-living-3.webp" alt="Unidad de demostración en 3D"></div>
-          <div class="meta"><div><span class="zone">Unidad de demostración</span><h3>Así se ve una ficha en 3D</h3><span class="specs">Hoy, medidas y cómo va a quedar</span></div><span class="price">Recorrer →</span></div>
-        </a>
-        <a class="card c3 reveal-mask" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-pinamar-costa-argentina-7b8fc" target="_blank" rel="noopener">
-          <span class="tag">Venta</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/69633601194201806048242515684712536222207399273312444443904105587594946910686.jpg" alt="Casa en el Golf en Golf · Barrio Álamos · Pinamar"></div>
-          <div class="meta"><div><span class="zone">Golf · Barrio Álamos · Pinamar</span><h3>Casa en el Golf</h3><span class="specs">3 dorm · 2 baños · 215 m²</span></div><span class="price">USD 380.000</span></div>
-        </a>
-        <a class="card c4 reveal-mask" href="https://www.inmobiliariaobregon.com.ar/propiedad/complejo-de-departamentos-en-venta-a-2-cuadras-del-mar-en-pinamar-e6096" target="_blank" rel="noopener" data-delay="1">
-          <span class="tag">Venta</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/113025522892201779636047514674225686829502252284002988910630034201902200134767.jpg" alt="Complejo de departamentos en Pinamar · a 2 cuadras del mar"></div>
-          <div class="meta"><div><span class="zone">Pinamar · a 2 cuadras del mar</span><h3>Complejo de departamentos</h3><span class="specs">6 dorm · 6 baños · 390 m²</span></div><span class="price">USD 476.000</span></div>
-        </a>
-        <a class="card c5 reveal-mask" href="https://www.inmobiliariaobregon.com.ar/propiedad/lote-en-venta-en-el-golf-de-costa-esmeralda-cerca-de-la-playa-0aca2" target="_blank" rel="noopener">
-          <span class="tag">Venta</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/58619890967884753642033085013437056582716789826196031212504668513285547190208.jpg" alt="Lote cerca de la playa en Golf · Costa Esmeralda"></div>
-          <div class="meta"><div><span class="zone">Golf · Costa Esmeralda</span><h3>Lote cerca de la playa</h3><span class="specs">1.099 m²</span></div><span class="price">USD 125.000</span></div>
-        </a>
-        <a class="card c6 reveal-mask" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-alquiler-con-3-dormitorios-en-costa-esmeralda-para-6-personas" target="_blank" rel="noopener" data-delay="1">
-          <span class="tag">Alquiler temporario</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/2008560266097001052518910679891530059902978571553147222036933207293703590986.jpg" alt="Casa para 6 personas en Costa Esmeralda · Senderos III"></div>
-          <div class="meta"><div><span class="zone">Costa Esmeralda · Senderos III</span><h3>Casa para 6 personas</h3><span class="specs">3 dormitorios</span></div><span class="price">USD 290 / noche</span></div>
-        </a>
-      </div>
-      <div class="center"><a class="btn btn-dark" href="https://www.inmobiliariaobregon.com.ar/buscar?destacadas=1" target="_blank" rel="noopener">Ver todas las propiedades</a></div>
+        <article class="ficha ficha-izq ficha-grande">
+          <a class="ficha-img" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-con-4-dormitorios-en-costa-esmeralda-con-pileta-barrio-deportivo" target="_blank" rel="noopener" data-escala>
+            <img loading="lazy" src="https://static.tokkobroker.com/pictures/6978740_19997768908372222765238808696517375288783326917900927184761475233973668375709.jpg" alt="Casa de 4 dormitorios con pileta en Costa Esmeralda · Barrio Deportivo">
+          </a>
+          <div class="ficha-txt reveal">
+            <span class="ficha-n">01</span>
+            <h3>Casa de 4 dormitorios con pileta</h3>
+            <dl>
+              <div><dt>Zona</dt><dd>Costa Esmeralda · Barrio Deportivo</dd></div>
+              <div><dt>Detalle</dt><dd>Costa Esmeralda</dd></div>
+              <div><dt>Operación</dt><dd>Venta</dd></div>
+              <div><dt>Precio</dt><dd>USD 280.000</dd></div>
+            </dl>
+            <a class="ficha-link" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-con-4-dormitorios-en-costa-esmeralda-con-pileta-barrio-deportivo" target="_blank" rel="noopener">Ver ficha <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ficha ficha-der ficha-chica">
+          <a class="ficha-img" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-pinamar-costa-argentina-7b8fc" target="_blank" rel="noopener" data-escala>
+            <img loading="lazy" src="https://static.tokkobroker.com/pictures/69633601194201806048242515684712536222207399273312444443904105587594946910686.jpg" alt="Casa en el Golf en Golf · Barrio Álamos · Pinamar">
+          </a>
+          <div class="ficha-txt reveal">
+            <span class="ficha-n">02</span>
+            <h3>Casa en el Golf</h3>
+            <dl>
+              <div><dt>Zona</dt><dd>Golf · Barrio Álamos · Pinamar</dd></div>
+              <div><dt>Detalle</dt><dd>3 dorm · 2 baños · 215 m²</dd></div>
+              <div><dt>Operación</dt><dd>Venta</dd></div>
+              <div><dt>Precio</dt><dd>USD 380.000</dd></div>
+            </dl>
+            <a class="ficha-link" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-pinamar-costa-argentina-7b8fc" target="_blank" rel="noopener">Ver ficha <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ficha ficha-izq ficha-chica">
+          <a class="ficha-img" href="https://www.inmobiliariaobregon.com.ar/propiedad/complejo-de-departamentos-en-venta-a-2-cuadras-del-mar-en-pinamar-e6096" target="_blank" rel="noopener" data-escala>
+            <img loading="lazy" src="https://static.tokkobroker.com/pictures/113025522892201779636047514674225686829502252284002988910630034201902200134767.jpg" alt="Complejo de departamentos en Pinamar · a 2 cuadras del mar">
+          </a>
+          <div class="ficha-txt reveal">
+            <span class="ficha-n">03</span>
+            <h3>Complejo de departamentos</h3>
+            <dl>
+              <div><dt>Zona</dt><dd>Pinamar · a 2 cuadras del mar</dd></div>
+              <div><dt>Detalle</dt><dd>6 dorm · 6 baños · 390 m²</dd></div>
+              <div><dt>Operación</dt><dd>Venta</dd></div>
+              <div><dt>Precio</dt><dd>USD 476.000</dd></div>
+            </dl>
+            <a class="ficha-link" href="https://www.inmobiliariaobregon.com.ar/propiedad/complejo-de-departamentos-en-venta-a-2-cuadras-del-mar-en-pinamar-e6096" target="_blank" rel="noopener">Ver ficha <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ficha ficha-der ficha-grande">
+          <a class="ficha-img" href="https://www.inmobiliariaobregon.com.ar/propiedad/lote-en-venta-en-el-golf-de-costa-esmeralda-cerca-de-la-playa-0aca2" target="_blank" rel="noopener" data-escala>
+            <img loading="lazy" src="https://static.tokkobroker.com/pictures/58619890967884753642033085013437056582716789826196031212504668513285547190208.jpg" alt="Lote cerca de la playa en Golf · Costa Esmeralda">
+          </a>
+          <div class="ficha-txt reveal">
+            <span class="ficha-n">04</span>
+            <h3>Lote cerca de la playa</h3>
+            <dl>
+              <div><dt>Zona</dt><dd>Golf · Costa Esmeralda</dd></div>
+              <div><dt>Detalle</dt><dd>1.099 m²</dd></div>
+              <div><dt>Operación</dt><dd>Venta</dd></div>
+              <div><dt>Precio</dt><dd>USD 125.000</dd></div>
+            </dl>
+            <a class="ficha-link" href="https://www.inmobiliariaobregon.com.ar/propiedad/lote-en-venta-en-el-golf-de-costa-esmeralda-cerca-de-la-playa-0aca2" target="_blank" rel="noopener">Ver ficha <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="ficha ficha-izq ficha-chica">
+          <a class="ficha-img" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-alquiler-con-3-dormitorios-en-costa-esmeralda-para-6-personas" target="_blank" rel="noopener" data-escala>
+            <img loading="lazy" src="https://static.tokkobroker.com/pictures/2008560266097001052518910679891530059902978571553147222036933207293703590986.jpg" alt="Casa para 6 personas en Costa Esmeralda · Senderos III">
+          </a>
+          <div class="ficha-txt reveal">
+            <span class="ficha-n">05</span>
+            <h3>Casa para 6 personas</h3>
+            <dl>
+              <div><dt>Zona</dt><dd>Costa Esmeralda · Senderos III</dd></div>
+              <div><dt>Detalle</dt><dd>3 dormitorios</dd></div>
+              <div><dt>Operación</dt><dd>Alquiler temporario</dd></div>
+              <div><dt>Precio</dt><dd>USD 290 / noche</dd></div>
+            </dl>
+            <a class="ficha-link" href="https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-alquiler-con-3-dormitorios-en-costa-esmeralda-para-6-personas" target="_blank" rel="noopener">Ver ficha <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
     </section>
 
-    <section class="section section-dark" id="recorridos" data-tema="noche">
+    <section class="section section-dark t-historia" id="recorridos" data-tema="noche">
       <div class="section-head">
         <div>
           <span class="index-num">02 · Recorridos 3D</span>
-          <h2 class="reveal">Conocela<br><strong>antes de ir</strong></h2>
+          <h2 class="reveal">Conocela<br><strong>antes de viajar</strong></h2>
         </div>
         <p class="reveal" data-delay="1">Unidad de demostración: así se vería cualquier propiedad de la cartera, como está hoy, con sus medidas y cómo puede quedar.</p>
       </div>
@@ -158,43 +208,39 @@
       </div>
     </section>
 
-    <!-- Módulo: video vertical para redes -->
-    <section class="section section-claro" id="video" data-tema="claro">
-      <div class="split split-reel">
-        <div class="reel-wrap reveal">
+    <section class="section c-reel" id="video" data-tema="claro">
+      <div class="c-reel-grid">
+        <div class="c-reel-txt">
+          <span class="index-num">03 · Video vertical</span>
+          <h2 class="reveal">Del 3D<br><em>a Instagram</em></h2>
+          <p class="reveal">Cada recorrido sale también como video vertical, listo para historias, reels y estados de WhatsApp. El mismo material sirve para la web, las redes y para mandarle al cliente.</p>
+          <ol class="c-lista reveal">
+            <li><b>9:16</b> listo para publicar</li>
+            <li><b>Hoy</b>, medidas y cómo puede quedar</li>
+            <li><b>1 toque</b> lleva al recorrido completo</li>
+          </ol>
+          <a class="btn btn-red" href="https://wa.me/5492254594396?text=Hola%2C%20quiero%20ver%20una%20propiedad%20en%203D" target="_blank" rel="noopener">Pedir un recorrido por WhatsApp</a>
+          <p class="nota-demo">Video generado con la unidad de demostración.</p>
+        </div>
+        <div class="reel-wrap" data-escala>
           <div class="reel-phone">
             <video src="../media/reel-recorrido.mp4" poster="../media/reel-recorrido.jpg" muted loop playsinline preload="none" aria-label="Video vertical del recorrido 3D"></video>
             <button class="reel-play" type="button" aria-label="Reproducir video">▶</button>
           </div>
         </div>
-        <div>
-          <span class="index-num">03 · Video vertical</span>
-          <h2 class="reveal">Del 3D<br><strong>a Instagram</strong></h2>
-          <p class="reveal">Cada recorrido 3D sale también como video vertical, listo para historias, reels y estados de WhatsApp. El mismo material sirve para la web, para las redes y para mandarle al cliente.</p>
-          <ul class="checks reveal">
-            <li>Formato 9:16, sin editar a mano.</li>
-            <li>Muestra la propiedad hoy, sus medidas y cómo puede quedar.</li>
-            <li>Lleva al recorrido completo con un toque.</li>
-          </ul>
-          <p class="nota-demo">Video generado con la unidad de demostración.</p>
-          <a class="btn btn-red" href="https://wa.me/5492254594396?text=Hola%2C%20quiero%20ver%20una%20propiedad%20en%203D" target="_blank" rel="noopener">Pedir un recorrido por WhatsApp</a>
-        </div>
+        <div class="c-reel-foto" data-escala><img loading="lazy" src="https://static.tokkobroker.com/pictures/69633601194201806048242515684712536222207399273312444443904105587594946910686.jpg" alt="Casa en el Golf"></div>
       </div>
     </section>
 
-    <section class="section section-dark" id="contacto" data-tema="noche">
-      <div class="section-head">
-        <div>
-          <span class="index-num">04 · Contacto</span>
-          <h2 class="reveal">Hablemos<br><strong>por WhatsApp</strong></h2>
-        </div>
-      </div>
-      <div class="offices offices-1">
-        <div class="office reveal">
-          <h3>Obregón</h3>
+    <section class="c-contacto" id="contacto" data-tema="noche">
+      <div class="c-contacto-in">
+        <span class="index-num">04 · Contacto</span>
+        <a class="c-gigante" href="https://wa.me/5492254594396?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Hablemos<span aria-hidden="true">→</span></a>
+        <div class="c-datos">
           <p>Av. Constitución 1235, Pinamar</p>
-          <p><a href="tel:+542254594396">+54 2254 59-4396</a> · <a href="mailto:rodrigo@obregon.com.ar">rodrigo@obregon.com.ar</a></p>
-          <a class="btn btn-wa" href="https://wa.me/5492254594396?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <p><a href="tel:+542254594396">+54 2254 59-4396</a></p>
+          <p><a href="mailto:rodrigo@obregon.com.ar">rodrigo@obregon.com.ar</a></p>
+          <p><a href="https://www.inmobiliariaobregon.com.ar" target="_blank" rel="noopener">Web actual ↗</a></p>
         </div>
       </div>
     </section>
@@ -211,6 +257,7 @@
 
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/temas.js" defer></script>
   <script type="module" src="../js/landing-visor.js"></script>
 </body>
 </html>

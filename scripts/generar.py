@@ -5,7 +5,8 @@ Uso:  python3 scripts/generar.py            (todas las de clientes/*.json)
       python3 scripts/generar.py obregon    (una sola)
 
 Cada cliente es un archivo JSON en clientes/ con su marca, contacto, propiedades
-y un módulo propio ("reel" o "temporada"). La salida va a web/<slug>/index.html
+y un módulo propio ("reel" o "temporada"). Con "tema" ("cielo" o "cine") usa
+un diseño propio de scripts/temas.py; sin "tema", la plantilla base. La salida va a web/<slug>/index.html
 y reutiliza los mismos estilos, scripts y visor 3D que la landing de Distefano.
 No se edita el HTML generado a mano: se cambia el JSON y se vuelve a generar.
 """
@@ -14,6 +15,9 @@ import sys
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from temas import TEMAS  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 CLIENTES = RAIZ / "clientes"
@@ -291,7 +295,8 @@ def main():
             continue
         out = WEB / c["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(pagina(c), encoding="utf-8")
+        armar = TEMAS.get(c.get("tema"), pagina)
+        out.write_text(armar(c), encoding="utf-8")
         print("generado", out.relative_to(RAIZ))
 
 

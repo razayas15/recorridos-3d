@@ -12,13 +12,29 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Andrés Servicios Inmobiliarios">
   <meta property="og:description" content="Casas y departamentos para la temporada en Pinamar, Ostende y Valeria del Mar. Mirá cada ambiente y sus medidas antes de reservar, sin sorpresas al llegar.">
-  <link rel="preload" href="../fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../fonts/fira-sans-200.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://static.tokkobroker.com" crossorigin>
+  <link rel="preload" href="../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="https://static.tokkobroker.com/pictures/10501688_110932314754900145136997485735096557897317299907151624858567577734889877526792.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tema-cine.css">
   <style>
     /* Marca de Andrés Servicios Inmobiliarios: colores relevados de inmobiliariaandres.com.ar (16/12/2026) */
     :root { --navy: #0b2236; --navy-2: #102d47; --navy-3: #1a3d5e; --red: #02568a; --red-2: #81b8e2; --cream: #f3f6f9; --hl: #81b8e2; }
   </style>
+  <script>
+    // Animación de entrada: una vez por sesión y nunca con "reducir movimiento".
+    (function () {
+      try {
+        var q = location.search;
+        var ya = sessionStorage.getItem("intro-andres");
+        if (q.indexOf("sinintro") > -1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (ya && q.indexOf("intro") < 0) return;
+        document.documentElement.classList.add("con-intro");
+        sessionStorage.setItem("intro-andres", "1");
+      } catch (e) {}
+    })();
+  </script>
   <script type="importmap">
     {
       "imports": {
@@ -30,107 +46,106 @@
     }
   </script>
 </head>
-<body data-cliente="andres">
-  <a class="visually-hidden" href="#destacadas">Saltar al contenido</a>
+<body data-cliente="andres" class="tema-cine">
+  <a class="visually-hidden" href="#casas">Saltar al contenido</a>
 
-  <div class="topbar">
-    <a href="tel:+541161497986">11 6149-7986</a>
-    <a class="hide-sm" href="mailto:contacto@inmobiliariaandres.com.ar">contacto@inmobiliariaandres.com.ar</a>
-    <a class="hide-sm" href="https://www.inmobiliariaandres.com.ar" target="_blank" rel="noopener">Web actual</a>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-marca"><span style="--i:0">A</span><span style="--i:1">N</span><span style="--i:2">D</span><span style="--i:3">R</span><span style="--i:4">E</span><span style="--i:5">S</span></div>
+    <div class="intro-sub">Temporada · Pinamar</div>
   </div>
 
   <header class="header" data-tema="noche">
     <a class="logo" href="./" aria-label="Andrés Servicios Inmobiliarios, inicio">
       <img src="https://static.tokkobroker.com/tfw_images/14138_Andres%20Servicios%20Inmobiliarios/Fondo_transparente_grande.png" alt="Andrés Servicios Inmobiliarios" width="150" height="40">
-      <span>Servicios inmobiliarios</span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Principal">
-      <a href="#destacadas">Propiedades</a>
-      <a href="#recorridos">Recorridos 3D</a>
-      <a href="#temporada">Temporada</a>
+      <a href="#casas">Casas</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#recorridos">3D</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" data-portada data-tema="noche">
-      <div class="hero-copy">
-        <span class="eyebrow reveal in">Pinamar · alquiler temporario y venta</span>
-        <h1 class="reveal in">Elegí tu casa de verano<br><strong>recorriéndola en 3D.</strong></h1>
-        <p class="lead reveal in" data-delay="1">Casas y departamentos para la temporada en Pinamar, Ostende y Valeria del Mar. Mirá cada ambiente y sus medidas antes de reservar, sin sorpresas al llegar.</p>
-        <div class="reveal in hero-ctas" data-delay="2">
-          <a class="btn btn-red" href="https://www.inmobiliariaandres.com.ar/Alquiler-temporario" target="_blank" rel="noopener">Ver propiedades</a>
+    <section class="k-portada" data-portada data-tema="noche">
+      <div class="k-ventana">
+        <img src="https://static.tokkobroker.com/pictures/10501688_110932314754900145136997485735096557897317299907151624858567577734889877526792.jpg" alt="Casa de 240 m² en Pinamar Norte · Martinetas al 500" fetchpriority="high" width="1200" height="800">
+      </div>
+      <div class="k-copy">
+        <span class="k-chip">Pinamar · alquiler temporario y venta</span>
+        <h1>Elegí tu casa de verano <em>recorriéndola en 3D.</em></h1>
+        <p>Casas y departamentos para la temporada en Pinamar, Ostende y Valeria del Mar. Mirá cada ambiente y sus medidas antes de reservar, sin sorpresas al llegar.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-claro" href="#casas">Ver casas de temporada</a>
           <a class="btn btn-ghost" href="../tour">Recorrer un ejemplo en 3D</a>
         </div>
       </div>
-      <div class="hero-stack" aria-hidden="true">
-        <figure class="f1" data-speed="0.10"><img src="https://static.tokkobroker.com/pictures/10501688_110932314754900145136997485735096557897317299907151624858567577734889877526792.jpg" alt=""><figcaption>Pinamar Norte</figcaption></figure>
-        <figure class="f2" data-speed="-0.06"><img src="https://static.tokkobroker.com/pictures/11831744_10978040151177898785212745040623371380310975805084369151472985457903650278009.jpg" alt=""><figcaption>Barrio Pioneros</figcaption></figure>
-        <figure class="f3" data-speed="0.16"><img src="../img/obra-living-2.webp" alt=""><figcaption>Demo · 3D</figcaption></figure>
-        <a class="badge-3d" href="../tour" tabindex="-1">Recorrer<br>en 3D</a>
+      <div class="k-pie-foto"><span>Pinamar Norte · Martinetas al 500</span><span>USD 3.000 a 5.500</span></div>
+      <div class="k-marca" aria-hidden="true">ANDRES</div>
+    </section>
+
+    <section class="section k-como" id="como" data-tema="claro">
+      <div class="k-como-head">
+        <span class="index-num">01 · Cómo funciona</span>
+        <h2 class="reveal">Reservar a distancia,<br><em>sin apostar</em></h2>
       </div>
-      <div class="scroll-hint"><i></i>Deslizá</div>
+      <ol class="k-pasos"><li class="reveal" data-delay="0"><span>1.</span><h3>Elegí</h3><p>Filtrá por zona, ambientes y fecha.</p></li><li class="reveal" data-delay="1"><span>2.</span><h3>Recorré</h3><p>Entrá a cada cuarto en 3D, con medidas.</p></li><li class="reveal" data-delay="2"><span>3.</span><h3>Consultá</h3><p>Un mensaje de WhatsApp con la casa elegida.</p></li><li class="reveal" data-delay="0"><span>4.</span><h3>Llegá</h3><p>Sin sorpresas: ya sabés cómo es.</p></li></ol>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track"><span>Alquiler temporario</span><b>✦</b><span>Temporada de verano</span><b>✦</b><span>Venta</span><b>✦</b><span>Tasaciones</span><b>✦</b><span>Pinamar Norte</span><b>✦</b><span>Ostende</span><b>✦</b><span>Recorridos 3D</span><b>✦</b><span>Alquiler temporario</span><b>✦</b><span>Temporada de verano</span><b>✦</b><span>Venta</span><b>✦</b><span>Tasaciones</span><b>✦</b><span>Pinamar Norte</span><b>✦</b><span>Ostende</span><b>✦</b><span>Recorridos 3D</span><b>✦</b></div>
-    </div>
-
-    <section class="section section-claro" data-tema="claro">
-      <p class="enunciado">Reservar a distancia ya no es una apuesta: recorrés la casa, ves cuántos entran en cada cuarto y llegás sabiendo dónde vas a pasar el verano.</p>
+    <section class="k-galeria" id="casas" data-tema="noche" data-horizontal>
+      <div class="k-galeria-pin">
+        <div class="k-galeria-head">
+          <span class="index-num">02 · Temporada</span>
+          <h2>Casas para<br><em>este verano</em></h2>
+          <a class="ficha-link" href="https://www.inmobiliariaandres.com.ar/Alquiler-temporario" target="_blank" rel="noopener">Ver todas ↗</a>
+        </div>
+        <div class="k-pista">
+          <a class="h-card" href="https://www.inmobiliariaandres.com.ar/p/10501688-Casa-en-Alquiler-temporario-en-Pinamar-Norte-Martinetas-al-500" target="_blank" rel="noopener">
+            <div class="h-img"><img loading="lazy" src="https://static.tokkobroker.com/pictures/10501688_110932314754900145136997485735096557897317299907151624858567577734889877526792.jpg" alt="Casa de 240 m² en Pinamar Norte · Martinetas al 500"></div>
+            <div class="h-meta"><span>01</span><h3>Pinamar Norte · Martinetas al 500</h3><p>Casa de 240 m² · 4 ambientes</p><b>USD 3.000 a 5.500</b></div>
+          </a>
+          <a class="h-card" href="https://www.inmobiliariaandres.com.ar/p/11831744-Casa-en-Alquiler-temporario-en-Pinamar-Barrio-Pioneros-al-100" target="_blank" rel="noopener">
+            <div class="h-img"><img loading="lazy" src="https://static.tokkobroker.com/pictures/11831744_10978040151177898785212745040623371380310975805084369151472985457903650278009.jpg" alt="Casa de 270 m² en Barrio Pioneros · Pinamar"></div>
+            <div class="h-meta"><span>02</span><h3>Barrio Pioneros · Pinamar</h3><p>Casa de 270 m² · 4 ambientes</p><b>USD 6.000 a 10.000</b></div>
+          </a>
+          <a class="h-card" href="https://www.inmobiliariaandres.com.ar/p/9486546-Casa-en-Alquiler-temporario-en-Mar-de-ostende-Nuestras-Malvinas-al-300" target="_blank" rel="noopener">
+            <div class="h-img"><img loading="lazy" src="https://static.tokkobroker.com/pictures/9486546_18758884856184076586465990905903235567314608628043915196022141666065218761080.jpg" alt="Casa de 80 m² en Mar de Ostende"></div>
+            <div class="h-meta"><span>03</span><h3>Mar de Ostende</h3><p>Casa de 80 m² · 2 ambientes</p><b>USD 2.000</b></div>
+          </a>
+          <a class="h-card" href="https://www.inmobiliariaandres.com.ar/p/7636924-Casa-en-Alquiler-temporario-en-Valeria-Del-Mar-Alquiler-casa-en-Valeria-del-Ma" target="_blank" rel="noopener">
+            <div class="h-img"><img loading="lazy" src="https://static.tokkobroker.com/pictures/7636924_92132897940273000481975016868929604649811093822556336817257229300398917801342.jpg" alt="Casa de 140 m² en Valeria del Mar"></div>
+            <div class="h-meta"><span>04</span><h3>Valeria del Mar</h3><p>Casa de 140 m² · 4 ambientes</p><b>USD 2.500 a 3.600</b></div>
+          </a>
+          <a class="h-card" href="https://www.inmobiliariaandres.com.ar/p/14448191-Departamento-en-Alquiler-temporario-en-Pinamar-Av-del-mar-al-1000" target="_blank" rel="noopener">
+            <div class="h-img"><img loading="lazy" src="https://static.tokkobroker.com/pictures/14448191_68047631172245078322081753060085324495145664069550716797950778534356348951000.jpg" alt="Departamento de 35 m² en Pinamar · Av. del Mar al 1000"></div>
+            <div class="h-meta"><span>05</span><h3>Pinamar · Av. del Mar al 1000</h3><p>Departamento de 35 m² · 2 ambientes</p><b>USD 1.200</b></div>
+          </a>
+          <a class="h-card h-demo" href="../tour">
+            <div class="h-img"><img loading="lazy" src="../img/obra-living-3.webp" alt="Unidad de demostración en 3D"></div>
+            <div class="h-meta"><span>3D</span><h3>Así se ve en 3D</h3><p>Unidad de demostración</p><b>Recorrer →</b></div>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section class="section section-claro" id="destacadas" data-tema="claro">
+    <section class="k-split" data-tema="noche">
+      <div class="k-split-foto" data-escala><img loading="lazy" src="https://static.tokkobroker.com/pictures/11831744_10978040151177898785212745040623371380310975805084369151472985457903650278009.jpg" alt="Casa de 270 m² en Barrio Pioneros · Pinamar"></div>
+      <div class="k-split-txt">
+        <span class="index-num">03 · Sin sorpresas</span>
+        <p class="enunciado">Reservar a distancia ya no es una apuesta: recorrés la casa, ves cuántos entran en cada cuarto y llegás sabiendo dónde vas a pasar el verano.</p>
+        <a class="btn btn-claro" href="https://wa.me/5491161497986?text=Hola%2C%20quiero%20consultar%20por%20un%20alquiler%20de%20temporada" target="_blank" rel="noopener">Consultar disponibilidad</a>
+        <p class="nota-demo">Precios tal como los publica la inmobiliaria; el período se confirma en cada ficha.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark t-historia" id="recorridos" data-tema="noche">
       <div class="section-head">
         <div>
-          <span class="index-num">01 · Destacadas</span>
-          <h2 class="reveal">Propiedades<br><strong>destacadas</strong></h2>
+          <span class="index-num">04 · Recorridos 3D</span>
+          <h2 class="reveal">Mirala<br><strong>como si estuvieras</strong></h2>
         </div>
-        <p class="reveal" data-delay="1">Una selección de la cartera publicada hoy. Cada ficha abre en la web actual de la inmobiliaria; la marcada como demo muestra cómo se vería con recorrido 3D.</p>
-      </div>
-      <div class="editorial">
-        <a class="card c1 reveal-mask" href="https://www.inmobiliariaandres.com.ar/p/10501688-Casa-en-Alquiler-temporario-en-Pinamar-Norte-Martinetas-al-500" target="_blank" rel="noopener">
-          <span class="tag">Alquiler temporario</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/10501688_110932314754900145136997485735096557897317299907151624858567577734889877526792.jpg" alt="Casa de 240 m² en Pinamar Norte · Martinetas al 500"></div>
-          <div class="meta"><div><span class="zone">Pinamar Norte · Martinetas al 500</span><h3>Casa de 240 m²</h3><span class="specs">4 ambientes</span></div><span class="price">USD 3.000 a 5.500</span></div>
-        </a>
-        <a class="card c2 reveal-mask" href="../tour" data-delay="1">
-          <span class="tag red">Demo · 3D</span>
-          <div class="media"><img loading="lazy" src="../img/obra-living-3.webp" alt="Unidad de demostración en 3D"></div>
-          <div class="meta"><div><span class="zone">Unidad de demostración</span><h3>Así se ve una ficha en 3D</h3><span class="specs">Hoy, medidas y cómo va a quedar</span></div><span class="price">Recorrer →</span></div>
-        </a>
-        <a class="card c3 reveal-mask" href="https://www.inmobiliariaandres.com.ar/p/11831744-Casa-en-Alquiler-temporario-en-Pinamar-Barrio-Pioneros-al-100" target="_blank" rel="noopener">
-          <span class="tag">Alquiler temporario</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/11831744_10978040151177898785212745040623371380310975805084369151472985457903650278009.jpg" alt="Casa de 270 m² en Barrio Pioneros · Pinamar"></div>
-          <div class="meta"><div><span class="zone">Barrio Pioneros · Pinamar</span><h3>Casa de 270 m²</h3><span class="specs">4 ambientes</span></div><span class="price">USD 6.000 a 10.000</span></div>
-        </a>
-        <a class="card c4 reveal-mask" href="https://www.inmobiliariaandres.com.ar/p/9486546-Casa-en-Alquiler-temporario-en-Mar-de-ostende-Nuestras-Malvinas-al-300" target="_blank" rel="noopener" data-delay="1">
-          <span class="tag">Alquiler temporario</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/9486546_18758884856184076586465990905903235567314608628043915196022141666065218761080.jpg" alt="Casa de 80 m² en Mar de Ostende"></div>
-          <div class="meta"><div><span class="zone">Mar de Ostende</span><h3>Casa de 80 m²</h3><span class="specs">2 ambientes</span></div><span class="price">USD 2.000</span></div>
-        </a>
-        <a class="card c5 reveal-mask" href="https://www.inmobiliariaandres.com.ar/p/7636924-Casa-en-Alquiler-temporario-en-Valeria-Del-Mar-Alquiler-casa-en-Valeria-del-Ma" target="_blank" rel="noopener">
-          <span class="tag">Alquiler temporario</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/7636924_92132897940273000481975016868929604649811093822556336817257229300398917801342.jpg" alt="Casa de 140 m² en Valeria del Mar"></div>
-          <div class="meta"><div><span class="zone">Valeria del Mar</span><h3>Casa de 140 m²</h3><span class="specs">4 ambientes</span></div><span class="price">USD 2.500 a 3.600</span></div>
-        </a>
-        <a class="card c6 reveal-mask" href="https://www.inmobiliariaandres.com.ar/p/14448191-Departamento-en-Alquiler-temporario-en-Pinamar-Av-del-mar-al-1000" target="_blank" rel="noopener" data-delay="1">
-          <span class="tag">Alquiler temporario</span>
-          <div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/14448191_68047631172245078322081753060085324495145664069550716797950778534356348951000.jpg" alt="Departamento de 35 m² en Pinamar · Av. del Mar al 1000"></div>
-          <div class="meta"><div><span class="zone">Pinamar · Av. del Mar al 1000</span><h3>Departamento de 35 m²</h3><span class="specs">2 ambientes</span></div><span class="price">USD 1.200</span></div>
-        </a>
-      </div>
-      <div class="center"><a class="btn btn-dark" href="https://www.inmobiliariaandres.com.ar/Alquiler-temporario" target="_blank" rel="noopener">Ver todas las propiedades</a></div>
-    </section>
-
-    <section class="section section-dark" id="recorridos" data-tema="noche">
-      <div class="section-head">
-        <div>
-          <span class="index-num">02 · Recorridos 3D</span>
-          <h2 class="reveal">Conocela<br><strong>antes de ir</strong></h2>
-        </div>
-        <p class="reveal" data-delay="1">Unidad de demostración: así se vería cualquier propiedad de la cartera, como está hoy, con sus medidas y cómo puede quedar.</p>
+        <p class="reveal" data-delay="1">Unidad de demostración: así se vería cada casa de la temporada, como está hoy, con sus medidas y cómo puede quedar.</p>
       </div>
       <div class="story">
         <div class="story-visual viewer viewer-mini" id="visor-home" data-capa="hoy">
@@ -158,44 +173,15 @@
       </div>
     </section>
 
-    <!-- Módulo: alquiler temporario -->
-    <section class="section section-claro" id="temporada" data-tema="claro">
-      <div class="split">
-        <div class="split-media">
-          <div class="media big reveal-mask"><div class="media"><img loading="lazy" src="https://static.tokkobroker.com/pictures/11831744_10978040151177898785212745040623371380310975805084369151472985457903650278009.jpg" alt="Casa de 270 m²"></div></div>
-          <div class="media small reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="../img/obra-living-2.webp" alt="Vista del recorrido 3D"></div></div>
-        </div>
-        <div>
-          <span class="index-num">03 · Temporada</span>
-          <h2 class="reveal">Reservá<br><strong>sin sorpresas</strong></h2>
-          <p class="reveal">Quien alquila desde lejos no puede venir a ver la casa. Con el recorrido 3D mira cada ambiente, cuántas camas entran y cómo está todo, y reserva con confianza.</p>
-          <ul class="checks reveal">
-            <li>Recorrido de la casa como está, grabado con un celular.</li>
-            <li>Medidas de cada ambiente para saber cuántos entran.</li>
-            <li>Un link para mandar por WhatsApp a cada interesado.</li>
-            <li>Menos consultas repetidas y menos reclamos al llegar.</li>
-          </ul>
-          <p class="nota-demo">Precios tal como los publica la inmobiliaria; el período se confirma en cada ficha.</p>
-          <a class="btn btn-red" href="https://wa.me/5491161497986?text=Hola%2C%20quiero%20consultar%20por%20un%20alquiler%20de%20temporada" target="_blank" rel="noopener">Consultar disponibilidad</a>
-        </div>
+    <section class="k-contacto" id="contacto" data-tema="noche">
+      <span class="index-num">05 · Contacto</span>
+      <h2>¿Dónde pasás<br><em>el verano?</em></h2>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/5491161497986?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+541161497986">11 6149-7986</a>
       </div>
-    </section>
-
-    <section class="section section-dark" id="contacto" data-tema="noche">
-      <div class="section-head">
-        <div>
-          <span class="index-num">04 · Contacto</span>
-          <h2 class="reveal">Hablemos<br><strong>por WhatsApp</strong></h2>
-        </div>
-      </div>
-      <div class="offices offices-1">
-        <div class="office reveal">
-          <h3>Andrés</h3>
-          <p>Av. Libertador, Pinamar</p>
-          <p><a href="tel:+541161497986">11 6149-7986</a> · <a href="mailto:contacto@inmobiliariaandres.com.ar">contacto@inmobiliariaandres.com.ar</a></p>
-          <a class="btn btn-wa" href="https://wa.me/5491161497986?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        </div>
-      </div>
+      <p class="k-dir">Av. Libertador, Pinamar · <a href="mailto:contacto@inmobiliariaandres.com.ar">contacto@inmobiliariaandres.com.ar</a> · <a href="https://www.inmobiliariaandres.com.ar" target="_blank" rel="noopener">Web actual ↗</a></p>
+      <div class="k-marca k-marca-pie" aria-hidden="true">ANDRES</div>
     </section>
   </main>
 
@@ -210,6 +196,7 @@
 
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/temas.js" defer></script>
   <script type="module" src="../js/landing-visor.js"></script>
 </body>
 </html>
