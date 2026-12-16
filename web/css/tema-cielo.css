@@ -43,20 +43,20 @@
 .c-portada { position: relative; min-height: 100svh; overflow: hidden; display: grid; grid-template-rows: 1fr auto; isolation: isolate; }
 .c-cielo { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, var(--cielo-1) 0%, var(--cielo-2) 58%, var(--cream) 100%); }
 .c-titulo {
-  position: absolute; z-index: 0; left: 0; right: 0; top: clamp(84px, 13vh, 140px);
+  position: absolute; z-index: 0; left: 0; right: 0; top: clamp(78px, 11vh, 120px);
   margin: 0; padding: 0 var(--pad); text-align: center;
   font-weight: 800; letter-spacing: -0.065em; line-height: 0.84; color: var(--tinta);
-  font-size: clamp(64px, 15.5vw, 250px);
+  font-size: clamp(64px, min(14vw, 24vh), 240px);
 }
 .c-titulo span { display: block; }
 .c-titulo .c-l2 { font-weight: 300; letter-spacing: -0.06em; }
 .c-casa {
   position: absolute; z-index: 1; left: 50%; bottom: 0; width: min(1500px, 118vw); transform: translateX(-50%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 18%, #000 52%);
-  mask-image: linear-gradient(180deg, transparent 0%, transparent 18%, #000 52%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 30%, #000 66%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 30%, #000 66%);
 }
 .c-casa::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(0deg, rgba(0, 0, 0, 0.5), transparent); pointer-events: none; }
-.c-casa img { width: 100%; height: min(78svh, 64vw); object-fit: cover; object-position: center 62%; }
+.c-casa img { width: 100%; height: min(68svh, 56vw); object-fit: cover; object-position: center 70%; }
 .c-abajo { position: relative; z-index: 2; grid-row: 2; display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--pad) clamp(24px, 4vh, 44px); }
 .c-bajada { max-width: 380px; margin: 0; color: #fff; font-size: 15px; line-height: 1.45; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
 .c-btn3d { flex: none; width: 118px; height: 118px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--red); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.15; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); transition: transform .4s var(--ease); }

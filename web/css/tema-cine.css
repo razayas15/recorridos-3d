@@ -42,7 +42,7 @@
   border-radius: 999px; padding: 10px 12px 10px 22px; border: 1px solid rgba(255, 255, 255, 0.16);
   background: color-mix(in srgb, var(--navy) 55%, transparent);
 }
-.tema-cine .header .logo img { height: 28px; filter: none; background: none !important; padding: 0 !important; }
+.tema-cine .header .logo img { height: 28px; filter: brightness(0) invert(1); background: none !important; padding: 0 !important; }
 .tema-cine .header[data-tema="claro"] .logo img { filter: brightness(0); }
 .tema-cine .nav { gap: 6px; }
 .tema-cine .nav a { text-transform: none; letter-spacing: 0; font-size: 14px; padding: 8px 14px; border-radius: 999px; color: #fff; transition: background .3s; }
