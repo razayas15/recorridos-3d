@@ -164,3 +164,17 @@
 @keyframes c-titulo { to { transform: none; opacity: 1; } }
 @keyframes c-casa { to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .con-intro .tema-cielo .intro { display: none; } }
+
+/* ---------- 3D para venta: fondo claro, visor a la derecha y tabla de medidas ---------- */
+.tema-cielo .t-venta { background: color-mix(in srgb, var(--red) 8%, var(--cream)); color: var(--tinta); }
+.tema-cielo .t-venta .section-head p, .tema-cielo .t-venta .story-steps .step p { color: var(--gris); }
+.tema-cielo .t-venta h2 strong { color: var(--red); font-weight: 300; }
+.tema-cielo .t-venta .story { grid-template-columns: 5fr 7fr; }
+.tema-cielo .t-venta .story-visual { order: 2; border-radius: 22px; background: var(--navy); }
+.tema-cielo .t-venta .story-steps { order: 1; }
+.tema-cielo .t-venta .story-badge { background: rgba(255, 255, 255, 0.92); color: var(--tinta); border-color: transparent; }
+.t-medidas { border-collapse: collapse; width: 100%; max-width: 420px; margin: 8px 0 0; font-size: 15px; }
+.t-medidas th, .t-medidas td { text-align: left; padding: 10px 0; border-bottom: 1px solid rgba(13, 17, 21, 0.12); font-weight: 400; }
+.t-medidas td { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.t-medidas tr:last-child th, .t-medidas tr:last-child td { color: var(--red); font-weight: 700; border-bottom: 0; }
+@media (max-width: 860px) { .tema-cielo .t-venta .story { grid-template-columns: 1fr; } .tema-cielo .t-venta .story-visual { order: 0; } }

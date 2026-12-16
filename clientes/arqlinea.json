@@ -1,0 +1,55 @@
+{
+  "slug": "arqlinea",
+  "nombre": "Arqlinea · Arq. Griselda Rodríguez",
+  "corto": "Arqlinea",
+  "rubro": "Arquitectura · Pinamar",
+  "tema": "obra",
+  "a_confirmar": "Fotos de obras: de demostración hasta tener las propias. Teléfono tomado de su Instagram, a confirmar.",
+  "fuente": "instagram.com/arqlinea_pinamar",
+  "web": "https://www.instagram.com/arqlinea_pinamar/",
+  "relevado": "16/12/2026",
+  "colores": {
+    "fondo": "#262523",
+    "fondo2": "#33312e",
+    "fondo3": "#45423d",
+    "acento": "#9a7652",
+    "acento2": "#c09a72",
+    "claro": "#e6e1d9"
+  },
+  "telefono": "02267 40-4463",
+  "tel": "+5492267404463",
+  "whatsapp": "5492267404463",
+  "email": "",
+  "direccion": "Pinamar y zona",
+  "zonas": "Pinamar · Cariló · Valeria del Mar · Ostende",
+  "titulo": "Ideas, proyectos|y espacios para disfrutar.",
+  "bajada": "Proyecto, dirección de obra, reformas y diseño de interiores en Pinamar. Te acompaño de principio a fin, y cada proyecto se puede recorrer en 3D antes de construirlo.",
+  "frase": "¿Pensás en reformar tu casa y no sabés por dónde empezar? Te acompaño de principio a fin para que todo te resulte más fácil: ideas que se adaptan a tus necesidades, espacios funcionales y con estilo.",
+  "servicios": [
+    [
+      "Planificación",
+      "Ideas que se adaptan a tus necesidades."
+    ],
+    [
+      "Diseño",
+      "Espacios funcionales y con estilo, también interiores."
+    ],
+    [
+      "Asesoramiento",
+      "Soluciones personalizadas para reformas y obra nueva."
+    ],
+    [
+      "Gestión de obra",
+      "Acompañamiento en cada etapa, hasta la entrega."
+    ]
+  ],
+  "proyecto": {
+    "titulo": "Departamento en planta alta",
+    "anio": "2026",
+    "lugar": "Pinamar",
+    "superficie": "≈ 41 m²",
+    "estado": "En obra"
+  },
+  "whatsapp_nota": "número de su tarjeta en Instagram, a confirmar",
+  "instagram": "arqlinea_pinamar"
+}

@@ -26,7 +26,7 @@
       if (lenis) lenis.start();
       const intro = document.querySelector(".intro");
       if (intro) setTimeout(() => (intro.style.display = "none"), 900);
-    }, body.classList.contains("tema-cine") ? 1500 : 1700);
+    }, body.classList.contains("tema-cine") ? 1500 : body.classList.contains("tema-obra") ? 1900 : 1700);
     document.querySelector(".intro")?.addEventListener("click", () => {
       html.classList.remove("con-intro");
       body.style.overflow = "visible";
@@ -35,6 +35,9 @@
   }
 
   const escalas = Array.from(document.querySelectorAll("[data-escala]"));
+  // Portada "obra": la casa terminada tapa a la obra a medida que se baja
+  const obra = document.querySelector("[data-obra]");
+  const render = obra && obra.querySelector(".o-render");
   const galeria = document.querySelector("[data-horizontal]");
   const pista = galeria && galeria.querySelector(".k-pista");
   const grande = window.matchMedia("(min-width: 861px)");
@@ -64,6 +67,13 @@
         const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.5 + r.height * 0.5)));
         el.style.setProperty("--s", (0.86 + 0.14 * p).toFixed(4));
       }
+    }
+    if (render && !quieto) {
+      const r = obra.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+      const c = Math.min(1, Math.max(0, (p - 0.08) / 0.8));
+      render.style.setProperty("--c", c.toFixed(4));
+      obra.style.setProperty("--c", c.toFixed(4));
     }
     if (galeria && galeria.classList.contains("horizontal-on")) {
       const r = galeria.getBoundingClientRect();

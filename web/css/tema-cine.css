@@ -165,3 +165,24 @@
 @keyframes k-copy { to { opacity: 1; transform: none; } }
 @keyframes k-marca { to { opacity: 1; transform: translateY(18%); } }
 @media (prefers-reduced-motion: reduce) { .con-intro .tema-cine .intro { display: none; } }
+
+/* ---------- 3D para alquiler: visor a pantalla completa y tarjetas por cuarto encima ---------- */
+.tema-cine .t-alquiler { padding-left: 0; padding-right: 0; padding-bottom: 0; background: #05070a; }
+.tema-cine .t-alquiler .section-head { padding: 0 var(--pad); }
+.tema-cine .t-alquiler .story { display: block; position: relative; }
+.tema-cine .t-alquiler .story-visual { position: sticky; top: 0; height: 100vh; border-radius: 0; z-index: 0; }
+.tema-cine .t-alquiler .story-steps { position: relative; z-index: 2; margin-top: -100vh; padding: 0 var(--pad); pointer-events: none; }
+.tema-cine .t-alquiler .story-steps .step { min-height: 100vh; justify-content: flex-end; padding-bottom: 12vh; opacity: 0; transition: opacity .5s; }
+.tema-cine .t-alquiler .story-steps .step.on { opacity: 1; }
+.tema-cine .t-alquiler .step > * { pointer-events: auto; }
+.tema-cine .t-alquiler .step h3, .tema-cine .t-alquiler .step p, .tema-cine .t-alquiler .step .index-num { max-width: 380px; }
+.tema-cine .t-alquiler .step { align-items: flex-start; }
+.tema-cine .t-alquiler .step h3 { margin: 6px 0 8px; font-size: clamp(28px, 3.4vw, 46px); }
+.tema-cine .t-alquiler .step { background: none; }
+.tema-cine .t-alquiler .step::before { content: ""; }
+.tema-cine .t-alquiler .step > .index-num, .tema-cine .t-alquiler .step > h3, .tema-cine .t-alquiler .step > p { background: color-mix(in srgb, var(--navy) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 0 18px; margin: 0; }
+.tema-cine .t-alquiler .step > .index-num { padding-top: 16px; border-radius: 16px 16px 0 0; }
+.tema-cine .t-alquiler .step > p:last-child { padding-bottom: 18px; border-radius: 0 0 16px 16px; }
+.tema-cine .t-alquiler .step > h3 { padding-top: 6px; padding-bottom: 6px; }
+.tema-cine .t-alquiler .story-badge { left: auto; right: var(--pad); bottom: auto; top: 90px; }
+@media (max-width: 860px) { .tema-cine .t-alquiler .story-visual.viewer { height: 100svh; } .tema-cine .t-alquiler .story-steps { margin-top: -100svh; } }

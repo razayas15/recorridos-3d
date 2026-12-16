@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arqlinea · Arq. Griselda Rodríguez · Pinamar (prototipo)</title>
+  <meta name="description" content="Proyecto, dirección de obra, reformas y diseño de interiores en Pinamar. Te acompaño de principio a fin, y cada proyecto se puede recorrer en 3D antes de construirlo.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#e6e1d9">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Arqlinea · Arq. Griselda Rodríguez">
+  <meta property="og:description" content="Proyecto, dirección de obra, reformas y diseño de interiores en Pinamar. Te acompaño de principio a fin, y cada proyecto se puede recorrer en 3D antes de construirlo.">
+  <link rel="preload" href="../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="../img/render-general-hoy.webp" fetchpriority="high">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tema-obra.css">
+  <style>
+    /* Marca de Arqlinea · Arq. Griselda Rodríguez: colores relevados de instagram.com/arqlinea_pinamar (16/12/2026) */
+    :root { --navy: #262523; --navy-2: #33312e; --navy-3: #45423d; --red: #9a7652; --red-2: #c09a72; --cream: #e6e1d9; --hl: #c09a72; }
+  </style>
+  <script>
+    // Animación de entrada: una vez por sesión y nunca con "reducir movimiento".
+    (function () {
+      try {
+        var q = location.search;
+        var ya = sessionStorage.getItem("intro-arqlinea");
+        if (q.indexOf("sinintro") > -1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (ya && q.indexOf("intro") < 0) return;
+        document.documentElement.classList.add("con-intro");
+        sessionStorage.setItem("intro-arqlinea", "1");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "../vendor/three/addons/OrbitControls.js",
+        "three/addons/renderers/CSS2DRenderer.js": "../vendor/three/addons/CSS2DRenderer.js",
+        "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+      }
+    }
+  </script>
+</head>
+<body data-cliente="arqlinea" class="tema-obra">
+  <a class="visually-hidden" href="#proyecto">Saltar al contenido</a>
+
+  <div class="intro" aria-hidden="true">
+    <div class="o-intro-palabras"><span>Plano.</span><span>Obra.</span><span>Casa.</span></div>
+    <span class="o-intro-linea"></span>
+  </div>
+
+  <header class="header" data-tema="claro">
+    <a class="logo o-logo" href="./" aria-label="Arqlinea · Arq. Griselda Rodríguez, inicio"><b>Arqlinea</b><span>Arquitectura · Pinamar</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#recorridos">3D</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="o-portada" data-portada data-tema="claro" data-obra>
+      <div class="o-pin">
+        <div class="o-render">
+          <img class="o-hoy" src="../img/render-general-hoy.webp" alt="Modelo 3D de la obra en ladrillo, sin terminar" width="1600" height="1000" fetchpriority="high">
+          <img class="o-fin" src="../img/render-general-fin.webp" alt="El mismo modelo 3D terminado y amoblado" width="1600" height="1000">
+          <span class="o-corte" aria-hidden="true"></span>
+        </div>
+        <div class="o-copy">
+          <span class="o-mono">Arquitectura · Pinamar</span>
+          <h1>Ideas, proyectos<br><b>y espacios para disfrutar.</b></h1>
+          <p>Proyecto, dirección de obra, reformas y diseño de interiores en Pinamar. Te acompaño de principio a fin, y cada proyecto se puede recorrer en 3D antes de construirlo.</p>
+          <div class="hero-ctas">
+            <a class="btn o-btn" href="#proyecto">Ver proyecto</a>
+            <a class="btn o-btn-linea" href="../tour">Recorrer en 3D</a>
+          </div>
+        </div>
+        <div class="o-estado o-mono" aria-hidden="true"><span class="o-e-hoy">Obra · hoy</span><span class="o-e-fin">Terminado · ilustrativo</span></div>
+        <div class="o-scroll o-mono" aria-hidden="true">Deslizá para terminar la obra ↓</div>
+      </div>
+    </section>
+
+    <section class="section o-manifiesto" data-tema="claro">
+      <span class="o-mono">Arqlinea</span>
+      <p class="enunciado">¿Pensás en reformar tu casa y no sabés por dónde empezar? Te acompaño de principio a fin para que todo te resulte más fácil: ideas que se adaptan a tus necesidades, espacios funcionales y con estilo.</p>
+      <ul class="o-materiales"><li class="reveal" data-delay="0"><i class="o-m-hormigon"></i><span>Hormigón visto</span></li><li class="reveal" data-delay="1"><i class="o-m-madera"></i><span>Madera</span></li><li class="reveal" data-delay="2"><i class="o-m-yeso"></i><span>Placa de yeso</span></li><li class="reveal" data-delay="0"><i class="o-m-hierro"></i><span>Hierro</span></li></ul>
+    </section>
+
+    <section class="section o-servicios" id="servicios" data-tema="noche">
+      <div class="o-cabeza"><span class="o-mono">01 · Servicios</span><h2 class="reveal">Cómo te<br><b>acompaño</b></h2></div>
+      <ol class="o-lista"><li class="reveal"><span class="o-mono">01</span><h3>Planificación</h3><p>Ideas que se adaptan a tus necesidades.</p></li><li class="reveal"><span class="o-mono">02</span><h3>Diseño</h3><p>Espacios funcionales y con estilo, también interiores.</p></li><li class="reveal"><span class="o-mono">03</span><h3>Asesoramiento</h3><p>Soluciones personalizadas para reformas y obra nueva.</p></li><li class="reveal"><span class="o-mono">04</span><h3>Gestión de obra</h3><p>Acompañamiento en cada etapa, hasta la entrega.</p></li></ol>
+    </section>
+
+    <section class="section o-proyecto" id="proyecto" data-tema="claro">
+      <div class="o-cabeza"><span class="o-mono">02 · Proyecto de ejemplo</span><h2 class="reveal">Departamento en planta alta</h2></div>
+      <dl class="o-datos">
+        <div><dt>Año</dt><dd>2026</dd></div>
+        <div><dt>Lugar</dt><dd>Pinamar</dd></div>
+        <div><dt>Superficie</dt><dd>≈ 41 m²</dd></div>
+        <div><dt>Estado</dt><dd>En obra</dd></div>
+      </dl>
+      <div class="o-fotos">
+        <figure class="o-f1" data-escala><img loading="lazy" src="../img/obra-living-1.webp" alt="Living en obra, ladrillo a la vista"></figure>
+        <figure class="o-f2" data-escala><img loading="lazy" src="../img/obra-dormitorio.webp" alt="Dormitorio en obra"></figure>
+        <figure class="o-f3" data-escala><img loading="lazy" src="../img/render-living-fin.webp" alt="Living terminado, modelo 3D ilustrativo"><figcaption class="o-mono">Terminado · 3D</figcaption></figure>
+        <figure class="o-f4" data-escala><img loading="lazy" src="../img/obra-living-3.webp" alt="Estructura de techo en obra"></figure>
+      </div>
+      <p class="o-pend">Unidad de demostración: acá van las obras propias, con su recorrido 3D.</p>
+    </section>
+
+    <section class="section section-dark t-historia t-proyecto" id="recorridos" data-tema="noche">
+      <div class="section-head">
+        <div>
+          <span class="index-num">03 · Recorridos 3D</span>
+          <h2 class="reveal">Del plano<br><strong>al recorrido</strong></h2>
+        </div>
+        <p class="reveal" data-delay="1">El cliente ve su casa en 3D en cada etapa: el plano, la obra y cómo va a quedar.</p>
+      </div>
+      <div class="story">
+        <div class="story-visual viewer viewer-mini" id="visor-home" data-capa="plano">
+          <div class="canvas-host"></div>
+          <div class="story-badge"><span data-step-label>01 · Proyecto</span></div>
+        </div>
+        <div class="story-steps">
+          <article class="step on" data-step="plano" data-ir="general" data-medidas="1" data-label="01 · Proyecto">
+            <span class="index-num">01</span>
+            <h3>El plano, en 3D</h3>
+            <p>Las medidas reales del lugar pasadas a un modelo que el cliente puede girar desde el celular.</p>
+            <table class="t-medidas">
+              <tr><th>Living, comedor y cocina</th><td>4,75 × 4,20 m</td></tr>
+              <tr><th>Dormitorio</th><td>3,80 × 2,45 m</td></tr>
+              <tr><th>Baño</th><td>2,00 × 1,75 m</td></tr>
+              <tr><th>Total cubierto</th><td>≈ 41 m²</td></tr>
+            </table>
+          </article>
+          <article class="step" data-step="hoy" data-ir="general" data-medidas="0" data-label="02 · Obra">
+            <span class="index-num">02</span>
+            <h3>La obra, hoy</h3>
+            <p>El avance de obra tal cual está: ladrillo, hormigón y estructura a la vista.</p>
+          </article>
+          <article class="step" data-step="fin" data-ir="living" data-medidas="0" data-label="03 · Terminado">
+            <span class="index-num">03</span>
+            <h3>Cómo va a quedar</h3>
+            <p>La propuesta terminada, con materiales y equipamiento, antes de construirla.</p>
+            <p><a class="btn btn-red" href="../tour">Recorrer el ejemplo en 3D</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section o-proceso" data-tema="claro">
+      <div class="o-cabeza"><span class="o-mono">04 · Cómo trabajamos</span><h2 class="reveal">Cuatro<br><b>pasos</b></h2></div>
+      <ol class="o-pasos"><li class="reveal" data-delay="0"><span>1.</span><h3>Escuchar</h3><p>Cómo vive la familia, qué necesita y cuánto quiere invertir.</p></li><li class="reveal" data-delay="1"><span>2.</span><h3>Medir</h3><p>Relevamiento del terreno o de la casa, con medidas reales.</p></li><li class="reveal" data-delay="2"><span>3.</span><h3>Proyectar</h3><p>Planos y modelo 3D para recorrer y ajustar juntos.</p></li><li class="reveal" data-delay="0"><span>4.</span><h3>Construir</h3><p>Dirección de obra hasta la entrega de llaves.</p></li></ol>
+    </section>
+
+    <section class="o-contacto" id="contacto" data-tema="noche">
+      <span class="o-mono">05 · Contacto</span>
+      <a class="o-gigante" href="https://wa.me/5492267404463?text=Hola%2C%20quiero%20consultar%20por%20un%20proyecto" target="_blank" rel="noopener">Empecemos<br><b>tu proyecto.</b></a>
+      <div class="o-cdatos"><p>Pinamar y zona</p><p><a href="tel:+5492267404463">02267 40-4463</a></p><p><a href="https://www.instagram.com/arqlinea_pinamar/" target="_blank" rel="noopener">@arqlinea_pinamar</a></p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© Arqlinea · Arq. Griselda Rodríguez</span>
+    <span class="proto-note">Fotos de obras: de demostración hasta tener las propias. Teléfono tomado de su Instagram, a confirmar. Prototipo no oficial de diseño, armado por studio74dev con datos públicos de instagram.com/arqlinea_pinamar. Recorrido 3D de demostración.</span>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5492267404463?text=Hola%2C%20quiero%20consultar%20por%20un%20proyecto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script src="../vendor/lenis.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/temas.js" defer></script>
+  <script type="module" src="../js/landing-visor.js"></script>
+</body>
+</html>

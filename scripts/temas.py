@@ -41,7 +41,7 @@ IMPORTMAP = '''  <script type="importmap">
 WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>'
 
 
-def head(c, tema, fuentes, color_tema):
+def head(c, tema, fuentes, color_tema, imagen=None):
     col = c["colores"]
     pre = "\n".join(f'  <link rel="preload" href="../fonts/{f}" as="font" type="font/woff2" crossorigin>' for f in fuentes)
     return f'''<!DOCTYPE html>
@@ -58,9 +58,8 @@ def head(c, tema, fuentes, color_tema):
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="{e(c['nombre'])}">
   <meta property="og:description" content="{e(c['bajada'])}">
-  <link rel="preconnect" href="https://static.tokkobroker.com" crossorigin>
-{pre}
-  <link rel="preload" as="image" href="{e(c['propiedades'][0]['img'])}" fetchpriority="high">
+{'' if imagen else '  <link rel="preconnect" href="https://static.tokkobroker.com" crossorigin>' + chr(10)}{pre}
+  <link rel="preload" as="image" href="{e(imagen or c['propiedades'][0]['img'])}" fetchpriority="high">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/tema-{tema}.css">
   <style>
@@ -84,8 +83,37 @@ def head(c, tema, fuentes, color_tema):
 </head>'''
 
 
-def historia_3d(numero, titulo_a, titulo_b, texto):
-    return f'''    <section class="section section-dark t-historia" id="recorridos" data-tema="noche">
+# Pasos de la historia 3D según el tipo de operación. Cada paso: (capa, ambiente, medidas, etiqueta, título, texto)
+PASOS_VENTA = [
+    ("hoy", "general", "0", "01 · Hoy", "Cómo está hoy", "La propiedad tal cual está, recorrida en 3D desde el celular. Lo que verías si vinieras."),
+    ("plano", "general", "1", "02 · Medidas", "Medidas de cada ambiente", "Ancho, largo y superficie, para comparar con otras propiedades y saber qué entra antes de visitarla."),
+    ("fin", "general", "0", "03 · Cómo puede quedar", "Cómo puede quedar", "La misma unidad amoblada, respetando cada medida. Marcada siempre como imagen ilustrativa."),
+]
+PASOS_ALQUILER = [
+    ("fin", "general", "0", "La casa completa", "Entrá a la casa", "Vista completa para ubicarte: dónde está cada cuarto y por dónde se entra."),
+    ("fin", "living", "0", "Living y cocina", "Living, comedor y cocina", "Dónde se come, dónde se cocina y cuánto lugar queda para estar."),
+    ("fin", "dormitorio", "0", "Dormitorio", "Dónde duerme cada uno", "Las camas como están armadas, para saber cuántos entran sin preguntar."),
+    ("fin", "bano", "0", "Baño", "El baño", "Cómo es, qué tiene y cómo se llega desde cada cuarto."),
+]
+PASOS_PROYECTO = [
+    ("plano", "general", "1", "01 · Proyecto", "El plano, en 3D", "Las medidas reales del lugar pasadas a un modelo que el cliente puede girar desde el celular."),
+    ("hoy", "general", "0", "02 · Obra", "La obra, hoy", "El avance de obra tal cual está: ladrillo, hormigón y estructura a la vista."),
+    ("fin", "living", "0", "03 · Terminado", "Cómo va a quedar", "La propuesta terminada, con materiales y equipamiento, antes de construirla."),
+]
+
+
+def historia_3d(numero, titulo_a, titulo_b, texto, pasos=PASOS_VENTA, variante="", tabla=""):
+    articulos = []
+    for i, (capa, ir, med, lab, tit, txt) in enumerate(pasos):
+        extra = tabla if (capa == "plano" and tabla) else ""
+        boton = '\n            <p><a class="btn btn-red" href="../tour">Recorrer el ejemplo en 3D</a></p>' if i == len(pasos) - 1 else ""
+        articulos.append(f'''          <article class="step{' on' if i == 0 else ''}" data-step="{capa}" data-ir="{ir}" data-medidas="{med}" data-label="{e(lab)}">
+            <span class="index-num">{i + 1:02d}</span>
+            <h3>{e(tit)}</h3>
+            <p>{e(txt)}</p>{extra}{boton}
+          </article>''')
+    pasos_html = "\n".join(articulos)
+    return f'''    <section class="section section-dark t-historia {variante}" id="recorridos" data-tema="noche">
       <div class="section-head">
         <div>
           <span class="index-num">{numero} · Recorridos 3D</span>
@@ -94,40 +122,34 @@ def historia_3d(numero, titulo_a, titulo_b, texto):
         <p class="reveal" data-delay="1">{texto}</p>
       </div>
       <div class="story">
-        <div class="story-visual viewer viewer-mini" id="visor-home" data-capa="hoy">
+        <div class="story-visual viewer viewer-mini" id="visor-home" data-capa="{pasos[0][0]}">
           <div class="canvas-host"></div>
-          <div class="story-badge"><span data-step-label>01 · Hoy</span></div>
+          <div class="story-badge"><span data-step-label>{e(pasos[0][3])}</span></div>
         </div>
         <div class="story-steps">
-          <article class="step on" data-step="hoy">
-            <span class="index-num">01</span>
-            <h3>Cómo está hoy</h3>
-            <p>La propiedad tal cual está, recorrida en 3D desde el celular. Lo que verías si vinieras.</p>
-          </article>
-          <article class="step" data-step="plano">
-            <span class="index-num">02</span>
-            <h3>Las medidas</h3>
-            <p>Cada ambiente con su ancho, su largo y la altura, para saber qué entra antes de visitarla.</p>
-          </article>
-          <article class="step" data-step="fin">
-            <span class="index-num">03</span>
-            <h3>Cómo puede quedar</h3>
-            <p>La misma unidad amoblada, respetando cada medida. Marcada siempre como imagen ilustrativa.</p>
-            <p><a class="btn btn-red" href="../tour">Recorrer el ejemplo en 3D</a></p>
-          </article>
+{pasos_html}
         </div>
       </div>
     </section>
 '''
 
 
+TABLA_MEDIDAS = '''
+            <table class="t-medidas">
+              <tr><th>Living, comedor y cocina</th><td>4,75 × 4,20 m</td></tr>
+              <tr><th>Dormitorio</th><td>3,80 × 2,45 m</td></tr>
+              <tr><th>Baño</th><td>2,00 × 1,75 m</td></tr>
+              <tr><th>Total cubierto</th><td>≈ 41 m²</td></tr>
+            </table>'''
+
+
 def pie(c, wa_gral, extra_js=""):
     return f'''  <footer class="footer">
     <span>© {e(c['nombre'])}</span>
-    <span class="proto-note">Prototipo no oficial de diseño, armado por studio74dev con datos públicos de {e(c['fuente'])}. Recorrido 3D de demostración.</span>
+    <span class="proto-note">{e(c['a_confirmar']) + ' ' if c.get('a_confirmar') else ''}Prototipo no oficial de diseño, armado por studio74dev con {('datos públicos de ' + e(c['fuente'])) if c.get('web') else e(c['fuente'])}. Recorrido 3D de demostración.</span>
   </footer>
 
-  <a class="wa-float" href="{e(wa_gral)}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <a class="wa-float" href="{e(wa_gral)}"{'' if c.get('whatsapp') else ' hidden'} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
     {WA_SVG}
   </a>
 
@@ -221,7 +243,7 @@ def pagina_cielo(c):
 {fichas}
     </section>
 
-{historia_3d("02", "Conocela", "antes de viajar", "Unidad de demostración: así se vería cualquier propiedad de la cartera, como está hoy, con sus medidas y cómo puede quedar.")}
+{historia_3d("02", "Conocela", "antes de viajar", "Para venta: la unidad se recorre como está hoy, con las medidas de cada ambiente y cómo puede quedar. Unidad de demostración.", PASOS_VENTA, "t-venta", TABLA_MEDIDAS)}
     <section class="section c-reel" id="video" data-tema="claro">
       <div class="c-reel-grid">
         <div class="c-reel-txt">
@@ -360,7 +382,7 @@ def pagina_cine(c):
       </div>
     </section>
 
-{historia_3d("04", "Mirala", "como si estuvieras", "Unidad de demostración: así se vería cada casa de la temporada, como está hoy, con sus medidas y cómo puede quedar.")}
+{historia_3d("04", "Mirala", "como si estuvieras", "Para alquiler no hacen falta planos: se recorre cuarto por cuarto como está armada, grabada con un celular. Unidad de demostración.", PASOS_ALQUILER, "t-alquiler")}
     <section class="k-contacto" id="contacto" data-tema="noche">
       <span class="index-num">05 · Contacto</span>
       <h2>¿Dónde pasás<br><em>el verano?</em></h2>
@@ -376,4 +398,115 @@ def pagina_cine(c):
 ''' + pie(c, wa_gral)
 
 
-TEMAS = {"cielo": pagina_cielo, "cine": pagina_cine}
+# ---------------------------------------------------------------- obra
+def pagina_obra(c):
+    t1, t2 = partes(c["titulo"])
+    wa_gral = wa(c, "Hola, quiero consultar por un proyecto") if c.get("whatsapp") else "#contacto"
+    pr = c["proyecto"]
+    servicios = "".join(f'<li class="reveal"><span class="o-mono">{i + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(c["servicios"]))
+    pasos = [("Escuchar", "Cómo vive la familia, qué necesita y cuánto quiere invertir."),
+             ("Medir", "Relevamiento del terreno o de la casa, con medidas reales."),
+             ("Proyectar", "Planos y modelo 3D para recorrer y ajustar juntos."),
+             ("Construir", "Dirección de obra hasta la entrega de llaves.")]
+    pasos_html = "".join(f'<li class="reveal" data-delay="{i % 3}"><span>{i + 1}.</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(pasos))
+    materiales = [("Hormigón visto", "o-m-hormigon"), ("Madera", "o-m-madera"), ("Placa de yeso", "o-m-yeso"), ("Hierro", "o-m-hierro")]
+    mats = "".join(f'<li class="reveal" data-delay="{i % 3}"><i class="{k}"></i><span>{n}</span></li>' for i, (n, k) in enumerate(materiales))
+    contacto = []
+    if c.get("telefono"):
+        contacto.append(f'<p><a href="tel:{e(c["tel"])}">{e(c["telefono"])}</a></p>')
+    if c.get("email"):
+        contacto.append(f'<p><a href="mailto:{e(c["email"])}">{e(c["email"])}</a></p>')
+    if c.get("instagram"):
+        contacto.append(f'<p><a href="https://www.instagram.com/{e(c["instagram"])}/" target="_blank" rel="noopener">@{e(c["instagram"])}</a></p>')
+    if not contacto:
+        contacto.append('<p class="o-pend">WhatsApp, mail e Instagram: a confirmar</p>')
+    contacto = "".join(contacto)
+    destino = ' target="_blank" rel="noopener"' if c.get("whatsapp") else ""
+
+    return head(c, "obra", ["archivo-var.woff2"], c["colores"]["claro"], "../img/render-general-hoy.webp") + f'''
+<body data-cliente="{e(c['slug'])}" class="tema-obra">
+  <a class="visually-hidden" href="#proyecto">Saltar al contenido</a>
+
+  <div class="intro" aria-hidden="true">
+    <div class="o-intro-palabras"><span>Plano.</span><span>Obra.</span><span>Casa.</span></div>
+    <span class="o-intro-linea"></span>
+  </div>
+
+  <header class="header" data-tema="claro">
+    <a class="logo o-logo" href="./" aria-label="{e(c['nombre'])}, inicio"><b>{e(c['corto'])}</b><span>{e(c['rubro'])}</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#recorridos">3D</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="o-portada" data-portada data-tema="claro" data-obra>
+      <div class="o-pin">
+        <div class="o-render">
+          <img class="o-hoy" src="../img/render-general-hoy.webp" alt="Modelo 3D de la obra en ladrillo, sin terminar" width="1600" height="1000" fetchpriority="high">
+          <img class="o-fin" src="../img/render-general-fin.webp" alt="El mismo modelo 3D terminado y amoblado" width="1600" height="1000">
+          <span class="o-corte" aria-hidden="true"></span>
+        </div>
+        <div class="o-copy">
+          <span class="o-mono">{e(c['rubro'])}</span>
+          <h1>{t1}<br><b>{t2}</b></h1>
+          <p>{e(c['bajada'])}</p>
+          <div class="hero-ctas">
+            <a class="btn o-btn" href="#proyecto">Ver proyecto</a>
+            <a class="btn o-btn-linea" href="../tour">Recorrer en 3D</a>
+          </div>
+        </div>
+        <div class="o-estado o-mono" aria-hidden="true"><span class="o-e-hoy">Obra · hoy</span><span class="o-e-fin">Terminado · ilustrativo</span></div>
+        <div class="o-scroll o-mono" aria-hidden="true">Deslizá para terminar la obra ↓</div>
+      </div>
+    </section>
+
+    <section class="section o-manifiesto" data-tema="claro">
+      <span class="o-mono">{e(c["corto"])}</span>
+      <p class="enunciado">{e(c['frase'])}</p>
+      <ul class="o-materiales">{mats}</ul>
+    </section>
+
+    <section class="section o-servicios" id="servicios" data-tema="noche">
+      <div class="o-cabeza"><span class="o-mono">01 · Servicios</span><h2 class="reveal">Cómo te<br><b>acompaño</b></h2></div>
+      <ol class="o-lista">{servicios}</ol>
+    </section>
+
+    <section class="section o-proyecto" id="proyecto" data-tema="claro">
+      <div class="o-cabeza"><span class="o-mono">02 · Proyecto de ejemplo</span><h2 class="reveal">{e(pr['titulo'])}</h2></div>
+      <dl class="o-datos">
+        <div><dt>Año</dt><dd>{e(pr['anio'])}</dd></div>
+        <div><dt>Lugar</dt><dd>{e(pr['lugar'])}</dd></div>
+        <div><dt>Superficie</dt><dd>{e(pr['superficie'])}</dd></div>
+        <div><dt>Estado</dt><dd>{e(pr['estado'])}</dd></div>
+      </dl>
+      <div class="o-fotos">
+        <figure class="o-f1" data-escala><img loading="lazy" src="../img/obra-living-1.webp" alt="Living en obra, ladrillo a la vista"></figure>
+        <figure class="o-f2" data-escala><img loading="lazy" src="../img/obra-dormitorio.webp" alt="Dormitorio en obra"></figure>
+        <figure class="o-f3" data-escala><img loading="lazy" src="../img/render-living-fin.webp" alt="Living terminado, modelo 3D ilustrativo"><figcaption class="o-mono">Terminado · 3D</figcaption></figure>
+        <figure class="o-f4" data-escala><img loading="lazy" src="../img/obra-living-3.webp" alt="Estructura de techo en obra"></figure>
+      </div>
+      <p class="o-pend">Unidad de demostración: acá van las obras propias, con su recorrido 3D.</p>
+    </section>
+
+{historia_3d("03", "Del plano", "al recorrido", "El cliente ve su casa en 3D en cada etapa: el plano, la obra y cómo va a quedar.", PASOS_PROYECTO, "t-proyecto", TABLA_MEDIDAS)}
+    <section class="section o-proceso" data-tema="claro">
+      <div class="o-cabeza"><span class="o-mono">04 · Cómo trabajamos</span><h2 class="reveal">Cuatro<br><b>pasos</b></h2></div>
+      <ol class="o-pasos">{pasos_html}</ol>
+    </section>
+
+    <section class="o-contacto" id="contacto" data-tema="noche">
+      <span class="o-mono">05 · Contacto</span>
+      <a class="o-gigante" href="{e(wa_gral)}"{destino}>Empecemos<br><b>tu proyecto.</b></a>
+      <div class="o-cdatos"><p>{e(c['direccion'])}</p>{contacto}</div>
+    </section>
+  </main>
+
+''' + pie(c, wa_gral)
+
+
+TEMAS = {"cielo": pagina_cielo, "cine": pagina_cine, "obra": pagina_obra}
