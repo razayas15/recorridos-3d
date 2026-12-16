@@ -37,6 +37,8 @@ const placeholder = root.querySelector(".placeholder");
 const loading = root.querySelector(".loading");
 const splatUrl = new URLSearchParams(location.search).get("splat") || depto.splat;
 let vistaPedida = "maqueta";
+// Sin escaneo cargado, el MVP muestra solo la maqueta: se ocultan los botones de vista.
+if (!splatUrl) root.querySelectorAll("[data-vista]").forEach((b) => { b.hidden = true; });
 async function setVista(v) {
   vistaPedida = v;
   root.querySelectorAll("[data-vista]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.vista === v)));
