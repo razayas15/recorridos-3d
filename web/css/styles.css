@@ -547,3 +547,27 @@ button.link { white-space: nowrap; background: none; border: 0; color: var(--red
 .story-visual.viewer { position: sticky; height: calc(100vh - 160px); min-height: 0; }
 @media (max-width: 860px) { .story-visual.viewer { height: 46vh; } }
 .story-steps .step:last-child { min-height: calc(100vh - 110px); }
+
+/* ---------- Animación de entrada (demo con ?intro) ---------- */
+.intro { display: none; }
+.con-intro body { overflow: hidden; }
+.con-intro .intro {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999;
+  background: var(--navy); color: #fff; overflow: hidden;
+  animation: intro-sale 0.7s cubic-bezier(0.77, 0, 0.18, 1) 1.85s forwards;
+}
+.intro-foto { position: absolute; inset: 0; clip-path: inset(50% 50% 50% 50%); animation: intro-ventana 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.75s forwards; }
+.intro-foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); opacity: 0.55; animation: intro-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards; }
+.intro-marca { position: relative; display: grid; justify-items: center; gap: 14px; text-align: center; padding: 0 24px; }
+.intro-palabra { display: flex; overflow: hidden; font-family: var(--font-wide); font-weight: 300; font-size: clamp(38px, 9vw, 96px); letter-spacing: 0.32em; margin-right: -0.32em; line-height: 1.05; }
+.intro-palabra i { font-style: normal; display: inline-block; transform: translateY(105%); animation: intro-letra 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.05s * var(--i)) forwards; }
+.intro-linea { width: min(220px, 50vw); height: 1px; background: var(--red); transform: scaleX(0); animation: intro-linea 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards; }
+.intro-sub { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #c2c8d1; opacity: 0; animation: intro-sub 0.5s ease 0.8s forwards; }
+@keyframes intro-letra { to { transform: none; } }
+@keyframes intro-linea { to { transform: none; } }
+@keyframes intro-sub { to { opacity: 1; } }
+@keyframes intro-ventana { to { clip-path: inset(0 0 0 0); } }
+@keyframes intro-zoom { to { transform: none; } }
+@keyframes intro-sale { to { transform: translateY(-100%); } }
+.intro-lista .intro { display: none; }
+@media (prefers-reduced-motion: reduce) { .con-intro .intro { display: none; } }

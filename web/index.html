@@ -27,8 +27,39 @@
       }
     }
   </script>
+  <script>
+    // Animación de entrada (demo): se ve con ?intro, una vez por sesión y nunca con "reducir movimiento".
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var pedir = q.has("intro");
+        var visto = sessionStorage.getItem("intro-vista") && !q.has("otra");
+        var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (pedir && !visto && !quieto) document.documentElement.classList.add("con-intro");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-foto"><img src="https://cdn-images.xintelweb.com/upload/b829940501bfb92203547f17397829a3.jpg" alt="" fetchpriority="low"></div>
+    <div class="intro-marca">
+      <span class="intro-palabra"><i style="--i:0">D</i><i style="--i:1">I</i><i style="--i:2">S</i><i style="--i:3">T</i><i style="--i:4">E</i><i style="--i:5">F</i><i style="--i:6">A</i><i style="--i:7">N</i><i style="--i:8">O</i></span>
+      <span class="intro-linea"></span>
+      <span class="intro-sub">Servicio inmobiliario integral · Pinamar · San Bernardo</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var h = document.documentElement;
+      if (!h.classList.contains("con-intro")) return;
+      var fin = function () { h.classList.remove("con-intro"); h.classList.add("intro-lista"); try { sessionStorage.setItem("intro-vista", "1"); } catch (e) {} };
+      var t = setTimeout(fin, 2600);
+      ["pointerdown", "wheel", "keydown", "touchstart"].forEach(function (ev) {
+        addEventListener(ev, function () { clearTimeout(t); fin(); }, { once: true, passive: true });
+      });
+    })();
+  </script>
   <a class="visually-hidden" href="#destacadas">Saltar al contenido</a>
 
   <div class="topbar">
