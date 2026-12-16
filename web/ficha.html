@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Departamento en obra en 3D · Pinamar · Distefano (prototipo)</title>
+  <meta name="description" content="Recorré en 3D un departamento en obra en Pinamar: cómo está hoy, sus medidas y cómo va a quedar.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@200;300;400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+        "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+      }
+    }
+  </script>
+</head>
+<body class="ficha">
+  <div class="topbar">
+    <a href="tel:+542254492646">Pinamar +54 2254 49-2646</a>
+    <a class="hide-sm" href="tel:+542257460665">San Bernardo +54 2257 46-0665</a>
+  </div>
+  <header class="header" data-tema="noche">
+    <a class="logo" href="index.html" aria-label="Distefano, inicio">
+      <img src="https://distefanoweb.com.ar/images/logonuevo.png" alt="Distefano" width="150" height="40">
+      <span>Servicio inmobiliario</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html#destacadas">Propiedades</a>
+      <a href="#visor" aria-current="page">Recorrido 3D</a>
+      <a href="#medidas">Medidas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / <a href="index.html#emprendimientos">Emprendimientos</a> / Departamento en obra</nav>
+    <section class="ficha-hero" data-portada data-tema="noche">
+      <div>
+        <span class="eyebrow">Pinamar · Planta alta · En obra</span>
+        <h1>Departamento<br><strong>en obra</strong></h1>
+      </div>
+      <div class="facts">
+        <div><b id="f-sup">—</b><span>m² aprox.</span></div>
+        <div><b>2</b><span>ambientes</span></div>
+        <div><b>1</b><span>baño</span></div>
+        <div class="wide"><span class="pending">Unidad de prueba del prototipo · medidas estimadas, a confirmar con cinta · precio a definir</span></div>
+      </div>
+    </section>
+
+    <!-- Visor 3D -->
+    <section class="viewer-wrap" id="visor" data-tema="noche">
+      <div class="viewer" id="viewer" data-capa="hoy">
+        <div class="canvas-host"></div>
+        <div class="ui-top">
+          <div class="seg" role="group" aria-label="Capa">
+            <button data-capa="hoy" aria-pressed="true">Hoy</button>
+            <button data-capa="plano" aria-pressed="false">Medidas</button>
+            <button data-capa="fin" aria-pressed="false">Cómo va a quedar</button>
+          </div>
+          <div class="seg" role="group" aria-label="Vista">
+            <button data-vista="maqueta" aria-pressed="true">Maqueta</button>
+            <button data-vista="escaneo" aria-pressed="false">Escaneo real</button>
+            <button data-medidas aria-pressed="true" title="Mostrar u ocultar medidas">m²</button>
+          </div>
+        </div>
+        <div class="disclaimer" hidden>Imagen ilustrativa: terminaciones y muebles de referencia, respetando las medidas.</div>
+        <div class="rooms">
+          <button class="chip active" data-room="general">Vista general</button>
+        </div>
+        <div class="hint">Arrastrá para girar · pellizcá o usá la rueda para acercar</div>
+        <div class="loading" hidden>Cargando…</div>
+        <div class="placeholder">
+          <div>
+            <span class="eyebrow">Escaneo real</span>
+            <h3>En proceso</h3>
+            <p>El escaneo 3D de la obra se genera con el video del recorrido grabado con un celular (Gaussian Splatting). Cuando esté listo, se ve acá.</p>
+            <p><button class="btn btn-ghost" data-volver>Volver a la maqueta</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Antes / después -->
+    <section class="section section-claro" data-tema="claro">
+      <div class="section-head">
+        <div>
+          <span class="index-num">01 · Antes y después</span>
+          <h2 class="reveal">Hoy y<br><strong>cómo va a quedar</strong></h2>
+        </div>
+        <p class="reveal" data-delay="1">Deslizá para comparar. La foto de la izquierda es real; la de la derecha es una imagen ilustrativa del ambiente terminado.</p>
+      </div>
+      <div class="compare reveal">
+        <img src="img/obra-living-1.jpg" alt="Ambiente principal hoy, en obra">
+        <div class="after placeholder-after" id="after-slot">
+          <div class="after-msg">
+            <b>Imagen ilustrativa pendiente</b>
+            <span>Se genera con IA a partir de esta misma foto, sin cambiar medidas ni aberturas.</span>
+          </div>
+        </div>
+        <div class="handle"></div>
+        <span class="tagl">Hoy · foto real</span><span class="tagr">Cómo va a quedar · ilustrativa</span>
+        <input type="range" min="0" max="100" value="55" aria-label="Comparar antes y después">
+      </div>
+    </section>
+
+    <!-- Medidas -->
+    <section class="section section-claro" id="medidas" data-tema="claro">
+      <div class="measures">
+        <div>
+          <span class="index-num">02 · Medidas</span>
+          <h2 class="reveal">Ambiente<br><strong>por ambiente</strong></h2>
+          <table aria-describedby="medidas-nota">
+            <thead><tr><th>Ambiente</th><th>Medidas</th><th>Superficie</th><th></th></tr></thead>
+            <tbody id="tabla-medidas"></tbody>
+          </table>
+          <p class="pending" id="medidas-nota">Medidas estimadas. Las superficies y medidas son aproximadas y a solo efecto orientativo.</p>
+        </div>
+        <div class="plan-svg reveal" id="plano-svg" aria-label="Plano esquemático de la unidad"></div>
+      </div>
+    </section>
+
+    <!-- Galería asimétrica -->
+    <section class="section section-claro" data-tema="claro">
+      <div class="section-head">
+        <div>
+          <span class="index-num">03 · Fotos de hoy</span>
+          <h2 class="reveal">La obra,<br><strong>tal cual está</strong></h2>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="g1 reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-1.jpg" alt="Ambiente principal en obra"></div><figcaption>Ambiente principal</figcaption></figure>
+        <figure class="g2 reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-bano.jpg" alt="Baño en obra"></div><figcaption>Baño</figcaption></figure>
+        <figure class="g3 reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-3.jpg" alt="Techo de tirantes de madera"></div><figcaption>Tirantes a la vista</figcaption></figure>
+        <figure class="g4 reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-dormitorio.jpg" alt="Dormitorio en obra"></div><figcaption>Dormitorio</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cta-band" id="contacto" data-tema="rojo">
+      <h2>¿Querés verla en persona o saber cuándo está lista?</h2>
+      <a class="btn btn-wa" href="https://wa.me/5492257618897?text=Hola%2C%20vi%20el%20departamento%20en%20obra%20en%203D%20y%20quiero%20consultar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© Distefano Servicio Inmobiliario Integral · Av. Bunge 1453, Pinamar</span>
+    <span class="proto-note">Prototipo no oficial de diseño, armado por studio74dev.</span>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5492257618897?text=Hola%2C%20vi%20el%20departamento%20en%20obra%20en%203D%20y%20quiero%20consultar" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/ficha.js"></script>
+</body>
+</html>
