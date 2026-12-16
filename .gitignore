@@ -3,3 +3,4 @@
 *.MOV
 *.mp4
 .DS_Store
+!web/media/*.mp4
