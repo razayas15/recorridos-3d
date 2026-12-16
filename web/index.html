@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distefano · Servicio Inmobiliario Integral · Pinamar y San Bernardo (prototipo)</title>
+  <meta name="description" content="Propiedades en venta y alquiler en Pinamar y San Bernardo. Empresa familiar con más de 65 años de experiencia. Ahora con recorridos 3D.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#161C26">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Distefano · Propiedades en Pinamar y San Bernardo, ahora en 3D">
+  <meta property="og:description" content="Propiedades en venta y alquiler en Pinamar y San Bernardo. Empresa familiar con más de 65 años de experiencia. Ahora con recorridos 3D.">
+  <meta property="og:image" content="img/obra-living-2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fira-sans-200.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/addons/OrbitControls.js",
+        "three/addons/renderers/CSS2DRenderer.js": "./vendor/three/addons/CSS2DRenderer.js",
+        "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+      }
+    }
+  </script>
+  <script>
+    // Animación de entrada (demo): se ve con ?intro, una vez por sesión y nunca con "reducir movimiento".
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var pedir = q.has("intro");
+        var visto = sessionStorage.getItem("intro-vista") && !q.has("otra");
+        var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (pedir && !visto && !quieto) document.documentElement.classList.add("con-intro");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-sitio="distefano">
+  <div class="intro" aria-hidden="true">
+    <div class="intro-foto"><img src="https://cdn-images.xintelweb.com/upload/b829940501bfb92203547f17397829a3.jpg" alt="" fetchpriority="low"></div>
+    <div class="intro-marca">
+      <span class="intro-palabra"><i style="--i:0">D</i><i style="--i:1">I</i><i style="--i:2">S</i><i style="--i:3">T</i><i style="--i:4">E</i><i style="--i:5">F</i><i style="--i:6">A</i><i style="--i:7">N</i><i style="--i:8">O</i></span>
+      <span class="intro-linea"></span>
+      <span class="intro-sub">Servicio inmobiliario integral · Pinamar · San Bernardo</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var h = document.documentElement;
+      if (!h.classList.contains("con-intro")) return;
+      var fin = function () { h.classList.remove("con-intro"); h.classList.add("intro-lista"); try { sessionStorage.setItem("intro-vista", "1"); } catch (e) {} };
+      var t = setTimeout(fin, 2600);
+      ["pointerdown", "wheel", "keydown", "touchstart"].forEach(function (ev) {
+        addEventListener(ev, function () { clearTimeout(t); fin(); }, { once: true, passive: true });
+      });
+    })();
+  </script>
+  <a class="visually-hidden" href="#destacadas">Saltar al contenido</a>
+
+  <div class="topbar">
+    <a href="tel:+542254492646">Pinamar +54 2254 49-2646</a>
+    <a class="hide-sm" href="tel:+542257460665">San Bernardo +54 2257 46-0665</a>
+    <a class="hide-sm" href="https://instagram.com/distefanopinamar" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
+  <header class="header" data-tema="noche">
+    <a class="logo" href="index.html" aria-label="Distefano, inicio">
+      <img src="https://distefanoweb.com.ar/images/logonuevo.png" alt="Distefano" width="150" height="40">
+      <span>Servicio inmobiliario</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Principal">
+      <a href="#destacadas">Propiedades</a>
+      <a href="#recorridos">Recorridos 3D</a>
+      <a href="#emprendimientos">Emprendimientos</a>
+      <a href="#oficinas">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Portada -->
+    <section class="hero" data-portada data-tema="noche">
+      <div class="hero-copy">
+        <span class="eyebrow reveal in">Pinamar · San Bernardo · desde hace más de 65 años</span>
+        <h1 class="reveal in">Tu lugar ideal,<br><strong>antes de visitarlo.</strong></h1>
+        <p class="lead reveal in" data-delay="1">Casas, departamentos, lotes y emprendimientos en la Costa. Ahora podés recorrer algunas propiedades en 3D y ver cómo van a quedar las obras.</p>
+        <form class="search reveal in" data-delay="2" action="https://distefanoweb.com.ar/propiedades.php" method="get" aria-label="Buscar propiedades">
+          <label class="visually-hidden" for="ope">Operación</label>
+          <select id="ope" name="ope"><option value="">Operación</option><option value="V">Venta</option><option value="A">Alquiler</option></select>
+          <label class="visually-hidden" for="tipo">Tipo</label>
+          <select id="tipo" name="tipo"><option value="">Tipo</option><option value="C">Casa</option><option value="D">Departamento</option><option value="L">Local</option><option value="t">Lote</option></select>
+          <label class="visually-hidden" for="loc">Localidad</label>
+          <select id="loc" name="loc"><option value="">Localidad</option><option>Pinamar</option><option>San Bernardo</option><option>Cariló</option><option>Valeria del Mar</option><option>Ostende</option><option>Costa Esmeralda</option></select>
+          <button class="btn btn-red" type="submit">Buscar</button>
+        </form>
+      </div>
+      <div class="hero-stack" aria-hidden="true">
+        <figure class="f1" data-speed="0.10"><img src="https://cdn-images.xintelweb.com/upload/dt15920_4.jpg" alt=""><figcaption>La Herradura</figcaption></figure>
+        <figure class="f2" data-speed="-0.06"><img src="https://cdn-images.xintelweb.com/upload/b829940501bfb92203547f17397829a3.jpg" alt=""><figcaption>Álamos</figcaption></figure>
+        <figure class="f3" data-speed="0.16"><img src="img/obra-living-2.webp" alt=""><figcaption>En obra · 3D</figcaption></figure>
+        <a class="badge-3d" href="ficha.html" tabindex="-1">Recorrer<br>en 3D</a>
+      </div>
+      <div class="scroll-hint"><i></i>Deslizá</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Ventas</span><b>✦</b><span>Alquileres</span><b>✦</b><span>Alquiler temporario</span><b>✦</b><span>Emprendimientos</span><b>✦</b><span>Tasaciones</span><b>✦</b><span>Recorridos 3D</span><b>✦</b>
+        <span>Ventas</span><b>✦</b><span>Alquileres</span><b>✦</b><span>Alquiler temporario</span><b>✦</b><span>Emprendimientos</span><b>✦</b><span>Tasaciones</span><b>✦</b><span>Recorridos 3D</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- 2. Frase -->
+    <section class="section section-claro" data-tema="claro">
+      <p class="enunciado">Una empresa familiar que hace más de 65 años encuentra el lugar de cada familia en la Costa. Ahora, además, te lo muestra en tres dimensiones.</p>
+    </section>
+
+    <!-- 3. Destacadas: grilla editorial asimétrica -->
+    <section class="section section-claro" id="destacadas" data-tema="claro">
+      <div class="section-head">
+        <div>
+          <span class="index-num">01 · Destacadas</span>
+          <h2 class="reveal">Propiedades<br><strong>destacadas</strong></h2>
+        </div>
+        <p class="reveal" data-delay="1">Una selección de la cartera actual. Las que tienen el sello 3D se pueden recorrer desde el celular.</p>
+      </div>
+
+      <div class="editorial">
+        <a class="card c1 reveal-mask" href="https://distefanoweb.com.ar/casa-en-venta-en-la-herradura-ficha-dt15920" target="_blank" rel="noopener">
+          <span class="tag">Venta</span>
+          <div class="media"><img loading="lazy" src="https://cdn-images.xintelweb.com/upload/dt15920_4.jpg" alt="Casa en venta en La Herradura, Pinamar"></div>
+          <div class="meta"><div><span class="zone">La Herradura · Pinamar</span><h3>Casa de 6 ambientes con pileta</h3><span class="specs">5 dorm · 4 baños · 370 m²</span></div><span class="price">U$S 495.000</span></div>
+        </a>
+        <a class="card c2 reveal-mask" href="ficha.html" data-delay="1">
+          <span class="tag red">Nuevo · 3D</span>
+          <div class="media"><img loading="lazy" src="img/obra-living-3.webp" alt="Departamento en obra, ambiente principal"></div>
+          <div class="meta"><div><span class="zone">Pinamar · en obra</span><h3>Departamento en obra</h3><span class="specs">Hoy y cómo va a quedar, con medidas</span></div><span class="price">Ver en 3D →</span></div>
+        </a>
+        <a class="card c3 reveal-mask" href="https://distefanoweb.com.ar/casa-en-venta-en-alamos-ficha-dt16401" target="_blank" rel="noopener">
+          <span class="tag">Venta</span>
+          <div class="media"><img loading="lazy" src="https://cdn-images.xintelweb.com/upload/b829940501bfb92203547f17397829a3.jpg" alt="Casa en venta en Álamos, Pinamar"></div>
+          <div class="meta"><div><span class="zone">Álamos · Pinamar</span><h3>Casa de 3 dormitorios</h3><span class="specs">3 baños · 188,52 m²</span></div><span class="price">U$S 280.000</span></div>
+        </a>
+        <a class="card c4 reveal-mask" href="https://distefanoweb.com.ar/lote-en-venta-en-alamos-ficha-dt16402" target="_blank" rel="noopener" data-delay="1">
+          <span class="tag">Venta</span>
+          <div class="media"><img loading="lazy" src="https://cdn-images.xintelweb.com/upload/6ce916b2d928921c12e92fbf9c5bd839.jpg" alt="Lote en venta en Álamos, Pinamar"></div>
+          <div class="meta"><div><span class="zone">Álamos · Pinamar</span><h3>Lote de 880 m²</h3><span class="specs">Ideal para construir</span></div><span class="price">U$S 92.000</span></div>
+        </a>
+        <a class="card c5 reveal-mask" href="https://distefanoweb.com.ar/local-en-venta-ficha-dt15648" target="_blank" rel="noopener">
+          <span class="tag">Venta</span>
+          <div class="media"><img loading="lazy" src="https://cdn-images.xintelweb.com/upload/dt15648_2.jpg" alt="Local en venta en Pinamar"></div>
+          <div class="meta"><div><span class="zone">Pinamar</span><h3>Local comercial</h3><span class="specs">454 m²</span></div><span class="price">U$S 1.100.000</span></div>
+        </a>
+        <a class="card c6 reveal-mask" href="https://distefanoweb.com.ar/local-en-alquiler-en-centro-ficha-dt16408" target="_blank" rel="noopener" data-delay="1">
+          <span class="tag">Alquiler</span>
+          <div class="media"><img loading="lazy" src="https://cdn-images.xintelweb.com/upload/2e646748b3d8f9bdd7a4fa6b6f372610.jpg" alt="Local en alquiler en el centro de Pinamar"></div>
+          <div class="meta"><div><span class="zone">Centro · Pinamar</span><h3>Local en alquiler</h3><span class="specs">75 m²</span></div><span class="price">U$S 1.500</span></div>
+        </a>
+      </div>
+      <div class="center"><a class="btn btn-dark" href="https://distefanoweb.com.ar/propiedades.php?ope=V" target="_blank" rel="noopener">Ver todas las propiedades</a></div>
+    </section>
+
+    <!-- 4. Historia sticky con el visor 3D -->
+    <section class="section section-dark" id="recorridos" data-tema="noche">
+      <div class="section-head">
+        <div>
+          <span class="index-num">02 · Recorridos 3D</span>
+          <h2 class="reveal">De la obra<br><strong>a tu lugar</strong></h2>
+        </div>
+        <p class="reveal" data-delay="1">Una unidad real, todavía en obra. Mirala como está hoy, con sus medidas, y cómo va a quedar terminada.</p>
+      </div>
+      <div class="story">
+        <div class="story-visual viewer viewer-mini" id="visor-home" data-capa="hoy">
+          <div class="canvas-host"></div>
+          <div class="story-badge"><span data-step-label>01 · Hoy</span></div>
+        </div>
+        <div class="story-steps">
+          <article class="step on" data-step="hoy">
+            <span class="index-num">01</span>
+            <h3>Cómo está hoy</h3>
+            <p>Ladrillo, carpeta de cemento y la obra tal cual está. Lo que verías si vinieras, sin moverte de tu casa.</p>
+          </article>
+          <article class="step" data-step="plano">
+            <span class="index-num">02</span>
+            <h3>Las medidas</h3>
+            <p>Cada ambiente con su ancho, su largo y la altura del techo, para saber qué entra antes de visitarla. En esta unidad de prueba salen de un plano aproximado, hasta medirlas con cinta.</p>
+          </article>
+          <article class="step" data-step="fin">
+            <span class="index-num">03</span>
+            <h3>Cómo va a quedar</h3>
+            <p>La misma unidad terminada y amoblada, respetando cada medida. Para decidir antes de que esté lista.</p>
+            <p><a class="btn btn-red" href="ficha.html">Recorrer la ficha en 3D</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Números reales -->
+    <section class="section section-claro numeros" data-tema="claro">
+      <div class="num reveal"><b data-contar="65">65</b><span>+ años de trayectoria familiar</span></div>
+      <div class="num reveal" data-delay="1"><b data-contar="2">2</b><span>oficinas: Pinamar y San Bernardo</span></div>
+      <div class="num reveal" data-delay="2"><b data-contar="15">15</b><span>localidades de la Costa</span></div>
+    </section>
+
+    <!-- 6. Emprendimientos -->
+    <section class="section section-claro" id="emprendimientos" data-tema="claro">
+      <div class="split">
+        <div class="split-media">
+          <div class="media big reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-1.webp" alt="Obra en construcción, ambiente principal"></div></div>
+          <div class="media small reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-bano.webp" alt="Baño en obra"></div></div>
+        </div>
+        <div>
+          <span class="index-num">03 · Emprendimientos</span>
+          <h2 class="reveal">Vendé desde<br><strong>el pozo</strong></h2>
+          <p class="reveal">Para cada unidad en construcción armamos un recorrido 3D de la obra y una versión terminada con sus medidas. El comprador entiende el producto aunque todavía haya ladrillo y polvo.</p>
+          <ul class="checks reveal">
+            <li>Recorrido 3D grabado con un celular, sin equipos caros.</li>
+            <li>Medidas de cada ambiente en la ficha.</li>
+            <li>Vista "cómo va a quedar", marcada como ilustrativa.</li>
+            <li>Se actualiza a medida que avanza la obra.</li>
+          </ul>
+          <a class="btn btn-red" href="https://wa.me/5492257618897?text=Hola%2C%20quiero%20consultar%20por%20los%20emprendimientos%20en%20obra" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Oficinas -->
+    <section class="section section-dark" id="oficinas" data-tema="noche">
+      <div class="section-head">
+        <div>
+          <span class="index-num">04 · Contacto</span>
+          <h2 class="reveal">Te esperamos<br><strong>en la Costa</strong></h2>
+        </div>
+      </div>
+      <div class="offices">
+        <div class="office reveal">
+          <h3>Pinamar</h3>
+          <p>Av. Arquitecto Jorge Bunge 1453</p>
+          <p><a href="tel:+542254492646">+54 2254 49-2646</a> · <a href="mailto:pinamar@distefanoweb.com.ar">pinamar@distefanoweb.com.ar</a></p>
+          <a class="btn btn-wa" href="https://wa.me/5492257618897?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp Pinamar</a>
+        </div>
+        <div class="office reveal" data-delay="1">
+          <h3>San Bernardo</h3>
+          <p>Chiozza 2848</p>
+          <p><a href="tel:+542257460665">+54 2257 46-0665</a> · <a href="mailto:distefanosb@gmail.com">distefanosb@gmail.com</a></p>
+          <a class="btn btn-wa" href="https://wa.me/5492257645374?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp San Bernardo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© Distefano Servicio Inmobiliario Integral</span>
+    <span class="proto-note">Prototipo no oficial de diseño, armado por studio74dev con datos públicos de distefanoweb.com.ar.</span>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/5492257618897?text=Hola%2C%20vi%20la%20web%20y%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.7 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/landing-visor.js"></script>
+  <script src="js/medir.js" defer></script>
+</body>
+</html>

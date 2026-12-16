@@ -1,0 +1,10 @@
+# Configuración de Cloudflare Pages (proyecto recorridos-3d).
+# Los archivos públicos están en web/; las funciones (contador de vistas y consultas) en functions/.
+name = "recorridos-3d"
+pages_build_output_dir = "web"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "recorridos-3d-metricas"
+database_id = "5bcfd7eb-87b3-4e4e-ad14-8be3c6d5080a"

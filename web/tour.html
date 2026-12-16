@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recorrido 3D · Departamento en obra · Pinamar (prototipo)</title>
+  <meta name="description" content="Recorré en 3D un departamento en obra en Pinamar: cómo está hoy, sus medidas y cómo va a quedar.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#161C26">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Departamento en obra en 3D · Pinamar · Distefano">
+  <meta property="og:description" content="Recorré en 3D un departamento en obra en Pinamar: cómo está hoy, sus medidas y cómo va a quedar.">
+  <meta property="og:image" content="img/obra-living-3.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/addons/OrbitControls.js",
+        "three/addons/renderers/CSS2DRenderer.js": "./vendor/three/addons/CSS2DRenderer.js",
+        "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; background: #161C26; overflow: hidden; }
+    body.tour .viewer { position: fixed; inset: 0; height: auto; min-height: 0; border-radius: 0; }
+    body.tour .marca { position: absolute; left: 16px; bottom: 58px; z-index: 5; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #9aa2ad; text-decoration: none; }
+    @media (max-width: 640px) { body.tour .marca { bottom: 64px; } }
+  </style>
+</head>
+<body class="tour" data-sitio="distefano" data-unidad="depto-obra">
+  <!-- Vista sola del recorrido 3D, pensada para abrir desde la pestaña "Tour 360º" de la ficha de la inmobiliaria o para insertar en un iframe. -->
+  <main>
+      <div class="viewer" id="viewer" data-capa="hoy">
+        <div class="canvas-host"></div>
+        <div class="ui-top">
+          <div class="seg" role="group" aria-label="Capa">
+            <button data-capa="hoy" aria-pressed="true">Hoy</button>
+            <button data-capa="plano" aria-pressed="false">Medidas</button>
+            <button data-capa="fin" aria-pressed="false">Cómo va a quedar</button>
+          </div>
+          <div class="seg" role="group" aria-label="Vista">
+            <button data-vista="maqueta" aria-pressed="true">Maqueta</button>
+            <button data-vista="escaneo" aria-pressed="false">Escaneo real</button>
+            <button data-medidas aria-pressed="true" title="Mostrar u ocultar medidas">m²</button>
+          </div>
+        </div>
+        <div class="disclaimer" hidden>Imagen ilustrativa: terminaciones y muebles de referencia, respetando las medidas.</div>
+        <div class="rooms">
+          <button class="chip active" data-room="general">Vista general</button>
+        </div>
+        <a class="marca" href="ficha.html" target="_blank" rel="noopener">Ver ficha completa ↗</a>
+        <div class="hint">Arrastrá para girar · pellizcá o usá la rueda para acercar</div>
+        <div class="loading" hidden>Cargando…</div>
+        <div class="placeholder">
+          <div>
+            <span class="eyebrow">Escaneo real</span>
+            <h3>En proceso</h3>
+            <p>El escaneo 3D de la obra se genera con el video del recorrido grabado con un celular (Gaussian Splatting). Cuando esté listo, se ve acá.</p>
+            <p><button class="btn btn-ghost" data-volver>Volver a la maqueta</button></p>
+          </div>
+        </div>
+      </div>
+  </main>
+  <script type="module" src="js/ficha.js"></script>
+  <script src="js/medir.js" defer></script>
+</body>
+</html>

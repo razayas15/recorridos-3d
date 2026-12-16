@@ -1,0 +1,90 @@
+{
+  "slug": "obregon",
+  "nombre": "Obregón Inmobiliaria",
+  "corto": "Obregón",
+  "rubro": "Servicios inmobiliarios",
+  "tema": "cielo",
+  "titulo_portada": "Tu casa|en la Costa.",
+  "fuente": "inmobiliariaobregon.com.ar",
+  "web": "https://www.inmobiliariaobregon.com.ar",
+  "relevado": "16/12/2026",
+  "logo": "https://zzmjctinvckntinqvnze.supabase.co/storage/v1/object/public/property-images/e3168fb5-5459-4b5f-b6d1-7b129ea62c95/1774027274858-otloqmxi.png",
+  "logo_fondo": "oscuro",
+  "colores": {
+    "fondo": "#0f1725",
+    "fondo2": "#172235",
+    "fondo3": "#22304a",
+    "acento": "#03898e",
+    "acento2": "#04a3a9",
+    "claro": "#f4f7f7"
+  },
+  "telefono": "+54 2254 59-4396",
+  "tel": "+542254594396",
+  "whatsapp": "5492254594396",
+  "whatsapp_nota": "número de la web, a confirmar que sea WhatsApp",
+  "email": "rodrigo@obregon.com.ar",
+  "direccion": "Av. Constitución 1235, Pinamar",
+  "zonas": "Pinamar · Cariló · Valeria del Mar · Costa Esmeralda",
+  "eyebrow": "Pinamar · Costa Esmeralda · 12 años en la Costa",
+  "titulo": "Tu casa en la Costa,|recorrida antes de viajar.",
+  "bajada": "Casas, departamentos y lotes en Pinamar, Cariló y Costa Esmeralda. Ahora con recorridos 3D y video vertical de cada propiedad, para decidir desde el celular.",
+  "frase": "Doce años vendiendo y alquilando en la Costa. Ahora cada propiedad se puede recorrer en 3D y compartir como video antes de viajar a verla.",
+  "marquee": [
+    "Venta",
+    "Alquiler temporario",
+    "Tasaciones",
+    "Costa Esmeralda",
+    "Cariló",
+    "Recorridos 3D",
+    "Video vertical"
+  ],
+  "ver_todas": "https://www.inmobiliariaobregon.com.ar/buscar?destacadas=1",
+  "propiedades": [
+    {
+      "op": "Venta",
+      "zona": "Costa Esmeralda · Barrio Deportivo",
+      "titulo": "Casa de 4 dormitorios con pileta",
+      "specs": "Costa Esmeralda",
+      "precio": "USD 280.000",
+      "img": "https://static.tokkobroker.com/pictures/6978740_19997768908372222765238808696517375288783326917900927184761475233973668375709.jpg",
+      "url": "https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-con-4-dormitorios-en-costa-esmeralda-con-pileta-barrio-deportivo"
+    },
+    {
+      "op": "Venta",
+      "zona": "Golf · Barrio Álamos · Pinamar",
+      "titulo": "Casa en el Golf",
+      "specs": "3 dorm · 2 baños · 215 m²",
+      "precio": "USD 380.000",
+      "img": "https://static.tokkobroker.com/pictures/69633601194201806048242515684712536222207399273312444443904105587594946910686.jpg",
+      "url": "https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-venta-pinamar-costa-argentina-7b8fc"
+    },
+    {
+      "op": "Venta",
+      "zona": "Pinamar · a 2 cuadras del mar",
+      "titulo": "Complejo de departamentos",
+      "specs": "6 dorm · 6 baños · 390 m²",
+      "precio": "USD 476.000",
+      "img": "https://static.tokkobroker.com/pictures/113025522892201779636047514674225686829502252284002988910630034201902200134767.jpg",
+      "url": "https://www.inmobiliariaobregon.com.ar/propiedad/complejo-de-departamentos-en-venta-a-2-cuadras-del-mar-en-pinamar-e6096"
+    },
+    {
+      "op": "Venta",
+      "zona": "Golf · Costa Esmeralda",
+      "titulo": "Lote cerca de la playa",
+      "specs": "1.099 m²",
+      "precio": "USD 125.000",
+      "img": "https://static.tokkobroker.com/pictures/58619890967884753642033085013437056582716789826196031212504668513285547190208.jpg",
+      "url": "https://www.inmobiliariaobregon.com.ar/propiedad/lote-en-venta-en-el-golf-de-costa-esmeralda-cerca-de-la-playa-0aca2"
+    },
+    {
+      "op": "Alquiler temporario",
+      "zona": "Costa Esmeralda · Senderos III",
+      "titulo": "Casa para 6 personas",
+      "specs": "3 dormitorios",
+      "precio": "USD 290 / noche",
+      "img": "https://static.tokkobroker.com/pictures/2008560266097001052518910679891530059902978571553147222036933207293703590986.jpg",
+      "url": "https://www.inmobiliariaobregon.com.ar/propiedad/casa-en-alquiler-con-3-dormitorios-en-costa-esmeralda-para-6-personas"
+    }
+  ],
+  "modulo": "reel"
+}
