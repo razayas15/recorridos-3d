@@ -26,7 +26,7 @@
       if (lenis) lenis.start();
       const intro = document.querySelector(".intro");
       if (intro) setTimeout(() => (intro.style.display = "none"), 900);
-    }, body.classList.contains("tema-cine") ? 1500 : body.classList.contains("tema-obra") ? 1900 : 1700);
+    }, body.classList.contains("tema-cine") ? 1500 : body.classList.contains("tema-obra") ? 2700 : 1700);
     document.querySelector(".intro")?.addEventListener("click", () => {
       html.classList.remove("con-intro");
       body.style.overflow = "visible";
@@ -84,6 +84,32 @@
   function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(dibujar); } }
 
   prepararGaleria();
+  // Consulta armada: junta los datos del formulario en un mensaje listo para WhatsApp o mail.
+  document.querySelectorAll("form[data-consulta]").forEach((form) => {
+    let via = "wa";
+    form.querySelectorAll("[data-via]").forEach((b) => b.addEventListener("click", () => (via = b.dataset.via)));
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const v = (k) => (d[k] || "").toString().trim();
+      const lineas = [
+        "Hola Griselda, soy " + v("nombre") + ".",
+        "Quiero consultar por: " + v("tipo") + (v("zona") ? " en " + v("zona") : "") + ".",
+        v("terreno") ? "Situación: " + v("terreno") + "." : "",
+        v("m2") ? "Metros aproximados: " + v("m2") + "." : "",
+        v("telefono") ? "Mi teléfono: " + v("telefono") + "." : "",
+        v("detalle") ? "Detalle: " + v("detalle") : "",
+      ].filter(Boolean);
+      const texto = lineas.join("\n");
+      if (via === "mail") {
+        const asunto = "Consulta por proyecto: " + v("tipo");
+        location.href = "mailto:" + (form.dataset.mail || "") + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(texto);
+      } else {
+        window.open("https://wa.me/" + form.dataset.wa + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+      }
+    });
+  });
+
   dibujar();
   window.addEventListener("scroll", pedir, { passive: true });
   window.addEventListener("resize", () => { prepararGaleria(); pedir(); });

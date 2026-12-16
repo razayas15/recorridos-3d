@@ -7,6 +7,8 @@ así cada inmobiliaria conserva su paleta.
 
   cielo: claro y editorial. Cielo en degradé, titular negro enorme que queda
          detrás de la casa, fichas con datos en columnas (año, zona, precio).
+  obra:  para arquitectos. Foto completa con palabras encima, texto de un lado e
+         imagen del otro, cortina fija, tarjetas que se apilan y consulta armada.
   cine:  oscuro y de pantalla completa. La foto se abre desde una ventana chica,
          marca gigante recortada abajo, pasos numerados y galería horizontal.
 """
@@ -399,114 +401,164 @@ def pagina_cine(c):
 
 
 # ---------------------------------------------------------------- obra
+def foto(c, clave, w, alto=None):
+    f = c["fotos"][clave]
+    extra = f"&h={alto}" if alto else ""
+    return f"https://images.unsplash.com/{f['src']}?auto=format&fit=crop&w={w}{extra}&q=70"
+
+
+def img(c, clave, w, cls="", carga="lazy", alto=None):
+    f = c["fotos"][clave]
+    s1, s2 = foto(c, clave, w, alto), foto(c, clave, w * 2, alto * 2 if alto else None)
+    prio = ' fetchpriority="high"' if carga == "eager" else ""
+    return f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="{e(s1)}" srcset="{e(s1)} 1x, {e(s2)} 2x" alt="{e(f["alt"])}" loading="{carga}"{prio}>'
+
+
 def pagina_obra(c):
     t1, t2 = partes(c["titulo"])
-    wa_gral = wa(c, "Hola, quiero consultar por un proyecto") if c.get("whatsapp") else "#contacto"
-    pr = c["proyecto"]
-    servicios = "".join(f'<li class="reveal"><span class="o-mono">{i + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(c["servicios"]))
-    pasos = [("Escuchar", "Cómo vive la familia, qué necesita y cuánto quiere invertir."),
-             ("Medir", "Relevamiento del terreno o de la casa, con medidas reales."),
-             ("Proyectar", "Planos y modelo 3D para recorrer y ajustar juntos."),
-             ("Construir", "Dirección de obra hasta la entrega de llaves.")]
-    pasos_html = "".join(f'<li class="reveal" data-delay="{i % 3}"><span>{i + 1}.</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(pasos))
-    materiales = [("Hormigón visto", "o-m-hormigon"), ("Madera", "o-m-madera"), ("Placa de yeso", "o-m-yeso"), ("Hierro", "o-m-hierro")]
-    mats = "".join(f'<li class="reveal" data-delay="{i % 3}"><i class="{k}"></i><span>{n}</span></li>' for i, (n, k) in enumerate(materiales))
+    tiene_wa = bool(c.get("whatsapp"))
+    wa_gral = wa(c, "Hola Griselda, vi tu web y quiero consultarte por un proyecto") if tiene_wa else "#consulta"
+    servicios = c["servicios"]
+    fotos_serv = ["sala", "techo", "galeria", "estar"]
+    tarjetas = "".join(f'''
+        <article class="o-serv">
+          <div class="o-serv-txt"><span class="o-num">{i + 1:02d}</span><h3>{e(a)}</h3><p>{e(b)}</p></div>
+          <div class="o-serv-img">{img(c, fotos_serv[i], 900)}</div>
+        </article>''' for i, (a, b) in enumerate(servicios))
+    creditos = " · ".join(f'<a href="{e(f["url"])}" target="_blank" rel="noopener">{e(f["autor"])}</a>' for f in {v["url"]: v for v in c["fotos"].values()}.values())
+    intro_imgs = "".join(f'<img src="{e(foto(c, k, 520, 680))}" alt="" style="--i:{i}">' for i, k in enumerate(["muro", "ventana", "curva", "escalera"]))
     contacto = []
     if c.get("telefono"):
-        contacto.append(f'<p><a href="tel:{e(c["tel"])}">{e(c["telefono"])}</a></p>')
-    if c.get("email"):
-        contacto.append(f'<p><a href="mailto:{e(c["email"])}">{e(c["email"])}</a></p>')
+        contacto.append(f'<a href="{e(wa_gral)}" target="_blank" rel="noopener">WhatsApp {e(c["telefono"])}</a>')
     if c.get("instagram"):
-        contacto.append(f'<p><a href="https://www.instagram.com/{e(c["instagram"])}/" target="_blank" rel="noopener">@{e(c["instagram"])}</a></p>')
-    if not contacto:
-        contacto.append('<p class="o-pend">WhatsApp, mail e Instagram: a confirmar</p>')
+        contacto.append(f'<a href="https://www.instagram.com/{e(c["instagram"])}/" target="_blank" rel="noopener">@{e(c["instagram"])}</a>')
+    contacto.append(f'<span>{e(c["direccion"])}</span>')
     contacto = "".join(contacto)
-    destino = ' target="_blank" rel="noopener"' if c.get("whatsapp") else ""
 
-    return head(c, "obra", ["archivo-var.woff2"], c["colores"]["claro"], "../img/render-general-hoy-2.webp") + f'''
+    return head(c, "obra", ["archivo-var.woff2"], c["colores"]["claro"], foto(c, "portada", 1600)) + f'''
 <body data-cliente="{e(c['slug'])}" class="tema-obra">
-  <a class="visually-hidden" href="#proyecto">Saltar al contenido</a>
+  <a class="visually-hidden" href="#estudio">Saltar al contenido</a>
 
   <div class="intro" aria-hidden="true">
-    <div class="o-intro-palabras"><span>Plano.</span><span>Obra.</span><span>Casa.</span></div>
-    <span class="o-intro-linea"></span>
+    <div class="o-intro-marco">{intro_imgs}<img class="o-intro-final" src="{e(foto(c, 'portada', 1600))}" alt=""></div>
+    <div class="o-intro-marca"><span>{e(c['corto'].upper())}</span></div>
+    <div class="o-intro-pie"><span>Arquitectura</span><span>Pinamar</span></div>
   </div>
 
-  <header class="header" data-tema="claro">
-    <a class="logo o-logo" href="./" aria-label="{e(c['nombre'])}, inicio"><b>{e(c['corto'])}</b><span>{e(c['rubro'])}</span></a>
+  <header class="header" data-tema="noche">
+    <a class="logo o-logo" href="./" aria-label="{e(c['nombre'])}, inicio"><b>ARQ</b><i>LINEA</i></a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Principal">
+      <a href="#estudio">Estudio</a>
       <a href="#servicios">Servicios</a>
-      <a href="#proyecto">Proyecto</a>
+      <a href="#proyecto">Proyectos</a>
       <a href="#recorridos">3D</a>
-      <a href="#contacto">Contacto</a>
+      <a class="o-nav-cta" href="#consulta">Quiero mi proyecto</a>
     </nav>
   </header>
 
   <main>
-    <section class="o-portada" data-portada data-tema="claro" data-obra>
-      <div class="o-pin">
-        <div class="o-render">
-          <img class="o-hoy" src="../img/render-general-hoy-2.webp" alt="Modelo 3D de la obra en ladrillo, sin terminar" width="1600" height="1000" fetchpriority="high">
-          <img class="o-fin" src="../img/render-general-fin-2.webp" alt="El mismo modelo 3D terminado y amoblado" width="1600" height="1000">
-          <span class="o-corte" aria-hidden="true"></span>
-        </div>
-        <div class="o-copy">
-          <span class="o-mono">{e(c['rubro'])}</span>
-          <h1>{t1}<br><b>{t2}</b></h1>
-          <p>{e(c['bajada'])}</p>
-          <div class="hero-ctas">
-            <a class="btn o-btn" href="#proyecto">Ver proyecto</a>
-            <a class="btn o-btn-linea" href="../tour">Recorrer en 3D</a>
-          </div>
-        </div>
-        <div class="o-estado o-mono" aria-hidden="true"><span class="o-e-hoy">Obra · hoy</span><span class="o-e-fin">Terminado · ilustrativo</span></div>
-        <div class="o-scroll o-mono" aria-hidden="true">Deslizá para terminar la obra ↓</div>
+    <!-- Portada: foto a pantalla completa, palabras encima y una foto chica que se monta -->
+    <section class="o-portada" data-portada data-tema="noche">
+      <div class="o-portada-foto" data-subir>{img(c, 'portada', 1600, carga='eager')}</div>
+      <div class="o-portada-txt">
+        <span class="o-eti">Arq. Griselda Rodríguez · Pinamar</span>
+        <h1><span>{t1}</span><b>{t2}</b></h1>
+        <a class="o-btn" href="#consulta">Quiero mi proyecto</a>
+      </div>
+      <figure class="o-portada-chica">{img(c, 'ventana', 420, alto=560)}<figcaption>Hormigón, madera y luz</figcaption></figure>
+    </section>
+
+    <!-- Texto de un lado, imagen del otro; la imagen se corre como una cortina -->
+    <section class="o-split" id="estudio" data-tema="claro">
+      <div class="o-split-txt">
+        <span class="o-eti">El estudio</span>
+        <h2 class="reveal">Diseños pensados<br><b>para construir y disfrutar</b></h2>
+        <p class="reveal">{e(c['frase'])}</p>
+        <ul class="o-chips reveal"><li>Obra nueva</li><li>Reformas</li><li>Interiores</li><li>Dirección de obra</li></ul>
+      </div>
+      <div class="o-split-img">
+        <figure class="o-grande o-wipe reveal">{img(c, 'techo', 1100)}</figure>
+        <figure class="o-chica o-wipe reveal" data-delay="2">{img(c, 'mueble', 480, alto=600)}</figure>
       </div>
     </section>
 
-    <section class="section o-manifiesto" data-tema="claro">
-      <span class="o-mono">{e(c["corto"])}</span>
-      <p class="enunciado">{e(c['frase'])}</p>
-      <ul class="o-materiales">{mats}</ul>
+    <!-- Cortina: la foto queda quieta y la página se desliza por encima -->
+    <section class="o-cortina" data-tema="noche">
+      <div class="o-cortina-fija">{img(c, 'encofrado', 1600)}</div>
+      <p class="o-cortina-txt">Arquitectura pensada<br><b>para simplificar tu proyecto</b></p>
     </section>
 
-    <section class="section o-servicios" id="servicios" data-tema="noche">
-      <div class="o-cabeza"><span class="o-mono">01 · Servicios</span><h2 class="reveal">Cómo te<br><b>acompaño</b></h2></div>
-      <ol class="o-lista">{servicios}</ol>
-    </section>
-
-    <section class="section o-proyecto" id="proyecto" data-tema="claro">
-      <div class="o-cabeza"><span class="o-mono">02 · Proyecto de ejemplo</span><h2 class="reveal">{e(pr['titulo'])}</h2></div>
-      <dl class="o-datos">
-        <div><dt>Año</dt><dd>{e(pr['anio'])}</dd></div>
-        <div><dt>Lugar</dt><dd>{e(pr['lugar'])}</dd></div>
-        <div><dt>Superficie</dt><dd>{e(pr['superficie'])}</dd></div>
-        <div><dt>Estado</dt><dd>{e(pr['estado'])}</dd></div>
-      </dl>
-      <div class="o-fotos">
-        <figure class="o-f1" data-escala><img loading="lazy" src="../img/obra-living-1.webp" alt="Living en obra, ladrillo a la vista"></figure>
-        <figure class="o-f2" data-escala><img loading="lazy" src="../img/obra-dormitorio.webp" alt="Dormitorio en obra"></figure>
-        <figure class="o-f3" data-escala><img loading="lazy" src="../img/render-living-fin-2.webp" alt="Living terminado, modelo 3D ilustrativo"><figcaption class="o-mono">Terminado · 3D</figcaption></figure>
-        <figure class="o-f4" data-escala><img loading="lazy" src="../img/obra-living-3.webp" alt="Estructura de techo en obra"></figure>
+    <!-- Servicios: tarjetas que se apilan al bajar -->
+    <section class="o-servicios" id="servicios" data-tema="claro">
+      <div class="o-servicios-head"><span class="o-eti">Servicios</span><h2 class="reveal">Te acompaño<br><b>de principio a fin</b></h2></div>
+      <div class="o-pila">{tarjetas}
       </div>
-      <p class="o-pend">Unidad de demostración: acá van las obras propias, con su recorrido 3D.</p>
     </section>
 
-{historia_3d("03", "Del plano", "al recorrido", "El cliente ve su casa en 3D en cada etapa: el plano, la obra y cómo va a quedar.", PASOS_PROYECTO, "t-proyecto", TABLA_MEDIDAS)}
-    <section class="section o-proceso" data-tema="claro">
-      <div class="o-cabeza"><span class="o-mono">04 · Cómo trabajamos</span><h2 class="reveal">Cuatro<br><b>pasos</b></h2></div>
-      <ol class="o-pasos">{pasos_html}</ol>
+    <!-- Proyecto: foto grande con una ficha encima, y collage de grandes y chicas -->
+    <section class="o-proyecto" id="proyecto" data-tema="claro">
+      <div class="o-proyecto-foto" data-escala>{img(c, 'sala', 1600)}</div>
+      <div class="o-ficha reveal">
+        <span class="o-eti">Proyecto de referencia</span>
+        <h2>Casa de hormigón<br><b>y madera</b></h2>
+        <dl><div><dt>Tipo</dt><dd>Vivienda unifamiliar</dd></div><div><dt>Zona</dt><dd>Pinamar</dd></div><div><dt>Superficie</dt><dd>a definir</dd></div><div><dt>Estado</dt><dd>Ejemplo</dd></div></dl>
+        <p class="o-nota">Fotos de referencia. Acá va cada obra del estudio, con su recorrido 3D.</p>
+      </div>
+      <div class="o-collage">
+        <figure class="o-c1 o-wipe reveal">{img(c, 'curva', 600, alto=800)}<figcaption>Formas</figcaption></figure>
+        <figure class="o-c2 o-wipe reveal" data-delay="1">{img(c, 'galeria', 1000)}<figcaption>Luz</figcaption></figure>
+        <figure class="o-c3 o-wipe reveal" data-delay="2">{img(c, 'muro', 500, alto=700)}<figcaption>Materia</figcaption></figure>
+        <figure class="o-c4 o-wipe reveal">{img(c, 'escalera', 900)}<figcaption>Recorrido</figcaption></figure>
+      </div>
     </section>
 
-    <section class="o-contacto" id="contacto" data-tema="noche">
-      <span class="o-mono">05 · Contacto</span>
-      <a class="o-gigante" href="{e(wa_gral)}"{destino}>Empecemos<br><b>tu proyecto.</b></a>
-      <div class="o-cdatos"><p>{e(c['direccion'])}</p>{contacto}</div>
+{historia_3d("03", "Del plano", "al recorrido", "Antes de construir, el cliente recorre su casa en 3D: el plano, la obra y cómo va a quedar.", PASOS_PROYECTO, "t-proyecto", TABLA_MEDIDAS)}
+    <!-- Consulta armada: el formulario arma el mensaje y lo abre en WhatsApp o en el mail -->
+    <section class="o-consulta" id="consulta" data-tema="claro">
+      <div class="o-consulta-txt">
+        <span class="o-eti">Consulta</span>
+        <h2>Contame<br><b>tu proyecto</b></h2>
+        <p>Completá estos datos y se arma el mensaje listo para mandar por WhatsApp o por mail. Así llega con todo lo necesario para responderte rápido.</p>
+        <div class="o-contacto-links">{contacto}</div>
+      </div>
+      <form class="o-form" data-consulta data-wa="{e(c.get('whatsapp', ''))}" data-mail="{e(c.get('email', ''))}">
+        <label>Nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Tipo de proyecto
+          <select name="tipo"><option>Obra nueva</option><option>Reforma</option><option>Ampliación</option><option>Diseño de interiores</option><option>Dirección de obra</option></select>
+        </label>
+        <label>Dónde<input name="zona" placeholder="Barrio o localidad"></label>
+        <label>¿Tenés terreno o casa?
+          <select name="terreno"><option>Tengo terreno</option><option>Tengo casa para reformar</option><option>Todavía no</option></select>
+        </label>
+        <label>Metros aproximados<input name="m2" inputmode="numeric" placeholder="Ej.: 120"></label>
+        <label class="o-full">Contame un poco más<textarea name="detalle" rows="3" placeholder="Cuántos ambientes, plazos, lo que tengas en mente"></textarea></label>
+        <div class="o-full o-form-btns">
+          <button class="o-btn" type="submit" data-via="wa">Consultar por WhatsApp</button>
+          <button class="o-btn o-btn-linea" type="submit" data-via="mail">Consultar por mail</button>
+        </div>
+        <p class="o-full o-nota">El mensaje se abre en tu WhatsApp o en tu correo para que lo revises antes de mandarlo.</p>
+      </form>
     </section>
   </main>
 
-''' + pie(c, wa_gral)
+  <footer class="footer">
+    <span>© {e(c['nombre'])}</span>
+    <span class="proto-note">{e(c['a_confirmar'])} Fotos: {creditos} (Unsplash). Prototipo no oficial de diseño, armado por studio74dev con datos públicos de {e(c['fuente'])}.</span>
+  </footer>
+
+  <a class="wa-float" href="{e(wa_gral)}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"{'' if tiene_wa else ' hidden'}>
+    {WA_SVG}
+  </a>
+
+  <script src="../vendor/lenis.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/temas.js" defer></script>
+  <script type="module" src="../js/landing-visor.js"></script>
+</body>
+</html>
+'''
 
 
 TEMAS = {"cielo": pagina_cielo, "cine": pagina_cine, "obra": pagina_obra}
