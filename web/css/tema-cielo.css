@@ -178,3 +178,6 @@
 .t-medidas td { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .t-medidas tr:last-child th, .t-medidas tr:last-child td { color: var(--red); font-weight: 700; border-bottom: 0; }
 @media (max-width: 860px) { .tema-cielo .t-venta .story { grid-template-columns: 1fr; } .tema-cielo .t-venta .story-visual { order: 0; } }
+.ficha-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.ficha-wa { display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #0b2e17; font-weight: 600; font-size: 14px; text-decoration: none; padding: 10px 16px; border-radius: 999px; }
+.ficha-wa:hover { background: #1ebe5b; }

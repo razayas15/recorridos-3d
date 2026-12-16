@@ -13,6 +13,7 @@ así cada inmobiliaria conserva su paleta.
          marca gigante recortada abajo, pasos numerados y galería horizontal.
 """
 from html import escape
+import re
 from urllib.parse import quote
 
 
@@ -22,6 +23,22 @@ def e(s):
 
 def wa(c, texto):
     return f"https://wa.me/{c['whatsapp']}?text={quote(texto)}"
+
+
+def ref(p, i):
+    """Código corto de la unidad: el número de la ficha en el sistema de la inmobiliaria, o su orden."""
+    if p.get("ref"):
+        return str(p["ref"])
+    url = p.get("url", "")
+    m = re.search(r"/(\d{5,})", url) or re.search(r"-([0-9a-f]{5})/?$", url)
+    return m.group(1) if m else f"{i:02d}"
+
+
+def wa_unidad(c, p, i):
+    """WhatsApp que llega con la unidad ya escrita, para que la inmobiliaria sepa por cuál preguntan."""
+    texto = (f"Hola, quiero consultar por esta propiedad: {p['titulo']} en {p['zona']} "
+             f"({p['op']}, {p['precio']}). Ref. {ref(p, i)}. La vi en la web.")
+    return wa(c, texto)
 
 
 def partes(t):
@@ -115,7 +132,7 @@ def historia_3d(numero, titulo_a, titulo_b, texto, pasos=PASOS_VENTA, variante="
             <p>{e(txt)}</p>{extra}{boton}
           </article>''')
     pasos_html = "\n".join(articulos)
-    return f'''    <section class="section section-dark t-historia {variante}" id="recorridos" data-tema="noche">
+    return f'''    <section class="section section-dark t-historia {variante}" id="recorridos" data-tema="noche" data-unidad="demo-3d">
       <div class="section-head">
         <div>
           <span class="index-num">{numero} · Recorridos 3D</span>
@@ -157,6 +174,7 @@ def pie(c, wa_gral, extra_js=""):
 
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/medir.js" defer></script>
   <script src="../js/temas.js" defer></script>
   <script type="module" src="../js/landing-visor.js"></script>{extra_js}
 </body>
@@ -175,7 +193,7 @@ def pagina_cielo(c):
     for i, p in enumerate(props, start=1):
         lado = "izq" if i % 2 else "der"
         tam = "grande" if i in (1, 4) else "chica"
-        filas.append(f'''        <article class="ficha ficha-{lado} ficha-{tam}">
+        filas.append(f'''        <article class="ficha ficha-{lado} ficha-{tam}" data-unidad="{e(ref(p, i))}">
           <a class="ficha-img" href="{e(p['url'])}" target="_blank" rel="noopener" data-escala>
             <img loading="lazy" src="{e(p['img'])}" alt="{e(p['titulo'])} en {e(p['zona'])}">
           </a>
@@ -188,7 +206,10 @@ def pagina_cielo(c):
               <div><dt>Operación</dt><dd>{e(p['op'])}</dd></div>
               <div><dt>Precio</dt><dd>{e(p['precio'])}</dd></div>
             </dl>
-            <a class="ficha-link" href="{e(p['url'])}" target="_blank" rel="noopener">Ver ficha <span aria-hidden="true">↗</span></a>
+            <div class="ficha-acciones">
+              <a class="ficha-link" href="{e(p['url'])}" target="_blank" rel="noopener" data-medir="ficha">Ver ficha <span aria-hidden="true">↗</span></a>
+              <a class="ficha-wa" href="{e(wa_unidad(c, p, i))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
           </div>
         </article>''')
     fichas = "\n".join(filas)
@@ -257,7 +278,7 @@ def pagina_cielo(c):
             <li><b>Hoy</b>, medidas y cómo puede quedar</li>
             <li><b>1 toque</b> lleva al recorrido completo</li>
           </ol>
-          <a class="btn btn-red" href="{e(wa(c, 'Hola, quiero ver una propiedad en 3D'))}" target="_blank" rel="noopener">Pedir un recorrido por WhatsApp</a>
+          <a class="btn btn-red" href="{e(wa(c, 'Hola, vi el recorrido 3D de la unidad de demostración (departamento de 2 ambientes en obra) y quiero ver una propiedad así'))}" target="_blank" rel="noopener">Pedir un recorrido por WhatsApp</a>
           <p class="nota-demo">Video generado con la unidad de demostración.</p>
         </div>
         <div class="reel-wrap" data-escala>
@@ -297,11 +318,14 @@ def pagina_cine(c):
 
     tarjetas = []
     for i, p in enumerate(props, start=1):
-        tarjetas.append(f'''          <a class="h-card" href="{e(p['url'])}" target="_blank" rel="noopener">
-            <div class="h-img"><img loading="lazy" src="{e(p['img'])}" alt="{e(p['titulo'])} en {e(p['zona'])}"></div>
-            <div class="h-meta"><span>{i:02d}</span><h3>{e(p['zona'])}</h3><p>{e(p['titulo'])} · {e(p['specs'])}</p><b>{e(p['precio'])}</b></div>
-          </a>''')
-    tarjetas.append(f'''          <a class="h-card h-demo" href="../tour">
+        tarjetas.append(f'''          <div class="h-card" data-unidad="{e(ref(p, i))}">
+            <a class="h-link" href="{e(p['url'])}" target="_blank" rel="noopener" data-medir="ficha">
+              <div class="h-img"><img loading="lazy" src="{e(p['img'])}" alt="{e(p['titulo'])} en {e(p['zona'])}"></div>
+              <div class="h-meta"><span>{i:02d}</span><h3>{e(p['zona'])}</h3><p>{e(p['titulo'])} · {e(p['specs'])}</p><b>{e(p['precio'])}</b></div>
+            </a>
+            <a class="h-wa" href="{e(wa_unidad(c, p, i))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          </div>''')
+    tarjetas.append(f'''          <a class="h-card h-demo" href="../tour" data-unidad="demo-3d" data-medir="recorrido">
             <div class="h-img"><img loading="lazy" src="../img/obra-living-3.webp" alt="Unidad de demostración en 3D"></div>
             <div class="h-meta"><span>3D</span><h3>Así se ve en 3D</h3><p>Unidad de demostración</p><b>Recorrer →</b></div>
           </a>''')
@@ -379,7 +403,7 @@ def pagina_cine(c):
       <div class="k-split-txt">
         <span class="index-num">03 · Sin sorpresas</span>
         <p class="enunciado">{e(c['frase'])}</p>
-        <a class="btn btn-claro" href="{e(wa(c, 'Hola, quiero consultar por un alquiler de temporada'))}" target="_blank" rel="noopener">Consultar disponibilidad</a>
+        <a class="btn btn-claro" href="{e(wa(c, 'Hola, quiero consultar disponibilidad para un alquiler de temporada. Fechas: ___. Personas: ___'))}" target="_blank" rel="noopener">Consultar disponibilidad</a>
         <p class="nota-demo">Precios tal como los publica la inmobiliaria; el período se confirma en cada ficha.</p>
       </div>
     </section>
@@ -554,6 +578,7 @@ def pagina_obra(c):
 
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/medir.js" defer></script>
   <script src="../js/temas.js" defer></script>
   <script type="module" src="../js/landing-visor.js"></script>
 </body>

@@ -33,7 +33,7 @@
     @media (max-width: 640px) { body.tour .marca { bottom: 64px; } }
   </style>
 </head>
-<body class="tour">
+<body class="tour" data-sitio="distefano" data-unidad="depto-obra">
   <!-- Vista sola del recorrido 3D, pensada para abrir desde la pestaña "Tour 360º" de la ficha de la inmobiliaria o para insertar en un iframe. -->
   <main>
       <div class="viewer" id="viewer" data-capa="hoy">
@@ -68,5 +68,6 @@
       </div>
   </main>
   <script type="module" src="js/ficha.js"></script>
+  <script src="js/medir.js" defer></script>
 </body>
 </html>

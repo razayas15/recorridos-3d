@@ -99,6 +99,7 @@
         v("m2") ? "Metros aproximados: " + v("m2") + "." : "",
         v("telefono") ? "Mi teléfono: " + v("telefono") + "." : "",
         v("detalle") ? "Detalle: " + v("detalle") : "",
+        "(Lo escribí desde la web)",
       ].filter(Boolean);
       const texto = lineas.join("\n");
       if (via === "mail") {

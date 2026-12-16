@@ -186,3 +186,6 @@
 .tema-cine .t-alquiler .step > h3 { padding-top: 6px; padding-bottom: 6px; }
 .tema-cine .t-alquiler .story-badge { left: auto; right: var(--pad); bottom: auto; top: 90px; }
 @media (max-width: 860px) { .tema-cine .t-alquiler .story-visual.viewer { height: 100svh; } .tema-cine .t-alquiler .story-steps { margin-top: -100svh; } }
+.h-link { display: block; color: inherit; text-decoration: none; }
+.h-wa { display: inline-block; margin: 12px 0 0 58px; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; border-bottom: 1px solid #25d366; padding-bottom: 2px; }
+.h-wa:hover { color: #25d366; }

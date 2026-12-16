@@ -281,6 +281,7 @@ def pagina(c):
 
   <script src="../vendor/lenis.min.js" defer></script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/medir.js" defer></script>
   <script type="module" src="../js/landing-visor.js"></script>
 </body>
 </html>
