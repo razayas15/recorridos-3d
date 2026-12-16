@@ -65,7 +65,7 @@ root.querySelector("[data-medidas]").addEventListener("click", (e) => {
 const tbody = document.getElementById("tabla-medidas");
 for (const a of depto.ambientes) {
   const tr = document.createElement("tr");
-  tr.innerHTML = `<td>${a.nombre}</td><td class="num">${fmt(a.ancho)} × ${fmt(a.largo)} m</td><td class="num">${fmt(superficie(a))} m²</td><td><button class="link" data-ver="${a.id}">Ver en 3D</button></td>`;
+  tr.innerHTML = `<td>${a.nombre}</td><td class="num">${a.medidas}</td><td class="num">${fmt(superficie(a))} m²</td><td><button class="link" data-ver="${a.id}">Ver en 3D</button></td>`;
   tbody.appendChild(tr);
 }
 const total = document.createElement("tr");
@@ -89,9 +89,10 @@ tbody.addEventListener("click", (e) => {
   s += `<defs><pattern id="g" width="${k / 2}" height="${k / 2}" patternUnits="userSpaceOnUse"><path d="M ${k / 2} 0 L 0 0 0 ${k / 2}" fill="none" stroke="#e8e4dd" stroke-width="1"/></pattern></defs>`;
   s += `<rect width="100%" height="100%" fill="url(#g)"/>`;
   for (const a of depto.ambientes) {
-    s += `<rect x="${sx(a.x)}" y="${sz(a.z)}" width="${a.ancho * k}" height="${a.largo * k}" fill="${a.id === "pasillo" ? "#f1ede6" : "#faf8f4"}"/>`;
-    s += `<text x="${sx(a.x + a.ancho / 2)}" y="${sz(a.z + a.largo / 2) - 6}" text-anchor="middle" font-size="15" font-weight="600" fill="#161c26" font-family="Fira Sans">${a.corto.toUpperCase()}</text>`;
-    s += `<text x="${sx(a.x + a.ancho / 2)}" y="${sz(a.z + a.largo / 2) + 14}" text-anchor="middle" font-size="13" fill="#a70013" font-family="Fira Sans">${fmt(a.ancho)} × ${fmt(a.largo)}</text>`;
+    for (const r of a.rects) s += `<rect x="${sx(r.x)}" y="${sz(r.z)}" width="${r.ancho * k}" height="${r.largo * k}" fill="#faf8f4"/>`;
+    const [cx, cz] = a.etiqueta, r0 = a.rects[0];
+    s += `<text x="${sx(cx)}" y="${sz(cz) - 6}" text-anchor="middle" font-size="15" font-weight="600" fill="#161c26" font-family="Fira Sans">${a.corto.toUpperCase()}</text>`;
+    s += `<text x="${sx(cx)}" y="${sz(cz) + 14}" text-anchor="middle" font-size="13" fill="#a70013" font-family="Fira Sans">${fmt(r0.ancho)} × ${fmt(r0.largo)}</text>`;
   }
   for (const m of depto.muros) {
     const [x1, z1] = m.a, [x2, z2] = m.b;

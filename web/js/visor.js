@@ -164,13 +164,13 @@ export function crearVisor(root, opciones = {}) {
   const base = box(W + 0.6, 0.18, D + 0.6, mat.base, W / 2, -0.1, D / 2);
   solidos.push(base);
 
-  for (const a of depto.ambientes) {
-    const pg = new THREE.PlaneGeometry(a.ancho, a.largo);
+  for (const a of depto.ambientes) for (const r of a.rects) {
+    const pg = new THREE.PlaneGeometry(r.ancho, r.largo);
     const puv = pg.attributes.uv;
-    for (let i = 0; i < puv.count; i++) puv.setXY(i, puv.getX(i) * a.ancho, puv.getY(i) * a.largo);
+    for (let i = 0; i < puv.count; i++) puv.setXY(i, puv.getX(i) * r.ancho, puv.getY(i) * r.largo);
     const p = new THREE.Mesh(pg, mat.piso.hoy);
     p.rotation.x = -Math.PI / 2;
-    p.position.set(a.x + a.ancho / 2, 0.002, a.z + a.largo / 2);
+    p.position.set(r.x + r.ancho / 2, 0.002, r.z + r.largo / 2);
     p.receiveShadow = true;
     p.userData.ambiente = a.id;
     model.add(p);
@@ -232,39 +232,39 @@ export function crearVisor(root, opciones = {}) {
   const s = (color, rough = 0.7, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
   const C = { sofa: s(0x6b7380), madera: s(0xb98a5e, 0.6), blanco: s(0xf4f4f2, 0.35), negro: s(0x222831, 0.5), acero: s(0xc9ced4, 0.3, 0.7), textil: s(0xe9e2d6, 0.95), rojo: s(0xa70013, 0.6), planta: s(0x4f7a4a, 0.9), mesada: s(0x2e3138, 0.3) };
   const f = (w, h, d, material, x, y, z) => box(w, h, d, material, x, y + h / 2, z, finGroup);
-  // Cocina bajo la ventana norte + heladera
-  f(2.2, 0.86, 0.6, C.blanco, 1.25, 0, 0.4); f(2.2, 0.04, 0.62, C.mesada, 1.25, 0.86, 0.41);
-  f(0.7, 1.8, 0.66, C.acero, 2.55, 0, 0.45);
-  // Comedor
-  f(1.2, 0.04, 0.8, C.madera, 1.5, 0.72, 2.0);
-  for (const [lx, lz] of [[0.98, 1.66], [2.02, 1.66], [0.98, 2.34], [2.02, 2.34]]) f(0.05, 0.72, 0.05, C.negro, lx, 0, lz);
-  for (const [sx, sz] of [[1.2, 1.4], [1.8, 1.4], [1.2, 2.6], [1.8, 2.6]]) f(0.42, 0.45, 0.42, C.textil, sx, 0, sz);
-  // Estar
-  f(1.6, 0.02, 2.0, C.textil, 1.3, 0, 3.9);
-  f(0.9, 0.42, 2.0, C.sofa, 0.55, 0, 3.9); f(0.2, 0.42, 2.0, C.sofa, 0.2, 0.42, 3.9);
-  f(0.5, 0.36, 0.9, C.madera, 1.5, 0, 3.9);
-  f(0.4, 1.0, 0.4, C.planta, 2.65, 0, 4.6);
-  // Pasillo
-  f(1.1, 0.9, 0.35, C.madera, 3.7, 0, 0.3);
-  // Baño
-  f(0.8, 0.85, 0.42, C.madera, 4.95, 0, 0.3); f(0.5, 0.05, 0.35, C.blanco, 4.95, 0.85, 0.3);
-  f(0.4, 0.42, 0.6, C.blanco, 6.05, 0, 0.45);
-  f(0.9, 0.05, 0.85, C.blanco, 5.9, 0, 1.5); f(0.9, 2.0, 0.02, C.acero, 5.9, 0, 1.06);
-  // Dormitorio
-  f(1.6, 2.3, 0.55, C.blanco, 5.4, 0, 2.38);
-  f(1.4, 0.45, 1.9, C.textil, 5.55, 0, 3.95); f(1.4, 0.9, 0.08, C.madera, 5.55, 0, 4.92);
-  f(1.4, 0.06, 0.6, C.rojo, 5.55, 0.45, 3.35);
-  f(0.35, 0.5, 0.35, C.madera, 6.2, 0, 4.7);
+  // Cocina sobre el muro norte + heladera (sin tapar la puerta del dormitorio)
+  f(2.4, 0.86, 0.6, C.blanco, 1.9, 0, 0.33); f(2.4, 0.04, 0.62, C.mesada, 1.9, 0.86, 0.34);
+  f(2.4, 0.6, 0.35, C.blanco, 1.9, 1.55, 0.2);
+  f(0.7, 1.8, 0.66, C.acero, 3.5, 0, 0.36);
+  // Comedor al centro
+  f(1.4, 0.04, 0.8, C.madera, 2.3, 0.72, 1.8);
+  for (const [lx, lz] of [[1.68, 1.46], [2.92, 1.46], [1.68, 2.14], [2.92, 2.14]]) f(0.05, 0.72, 0.05, C.negro, lx, 0, lz);
+  for (const [sx, sz] of [[1.95, 1.2], [2.65, 1.2], [1.95, 2.4], [2.65, 2.4]]) f(0.42, 0.45, 0.42, C.textil, sx, 0, sz);
+  // Estar: sillón contra el muro oeste, mesa ratona y mueble de TV contra el tabique
+  f(1.8, 0.02, 1.6, C.textil, 1.4, 0, 3.3);
+  f(0.9, 0.42, 2.0, C.sofa, 0.6, 0, 3.15); f(0.2, 0.42, 2.0, C.sofa, 0.25, 0.42, 3.15);
+  f(0.5, 0.36, 0.9, C.madera, 1.6, 0, 3.15);
+  f(0.4, 0.55, 1.5, C.madera, 4.45, 0, 2.5); f(0.06, 0.65, 1.1, C.negro, 4.6, 0.6, 2.5);
+  f(0.4, 1.0, 0.4, C.planta, 4.35, 0, 3.85);
+  // Dormitorio: cama con respaldo al muro norte, placard en el nicho
+  f(1.4, 0.45, 1.9, C.textil, 6.9, 0, 1.15); f(1.4, 0.9, 0.08, C.madera, 6.9, 0, 0.18);
+  f(1.4, 0.06, 0.6, C.rojo, 6.9, 0.45, 1.75);
+  f(0.4, 0.5, 0.4, C.madera, 5.95, 0, 0.35); f(0.4, 0.5, 0.4, C.madera, 7.85, 0, 0.35);
+  f(1.6, 2.2, 0.55, C.blanco, 5.65, 0, 3.0);
+  // Baño: vanitory e inodoro contra el muro norte, ducha en la esquina sureste
+  f(0.8, 0.85, 0.42, C.madera, 7.05, 0, 2.75); f(0.5, 0.05, 0.35, C.blanco, 7.05, 0.85, 2.75);
+  f(0.4, 0.42, 0.6, C.blanco, 7.95, 0, 2.85);
+  f(0.85, 0.05, 0.85, C.blanco, 8.1, 0, 3.75); f(0.02, 2.0, 0.85, C.acero, 7.67, 0, 3.75);
 
   // ---------- Elementos de obra "hoy" ----------
   const o = (w, h, d, material, x, y, z, ry = 0) => { const b = box(w, h, d, material, x, y + h / 2, z, hoyGroup); b.rotation.y = ry; return b; };
   const O = { lona: s(0x3f4f45, 0.9), lonaAzul: s(0x3d5a80, 0.9), balde: s(0xf2f2f2, 0.5), madera: s(0xc49a6c, 0.9) };
-  o(1.4, 1.0, 1.2, O.lona, 1.1, 0, 2.2, 0.2);
-  o(1.6, 0.9, 0.7, O.lonaAzul, 1.0, 0, 0.5);
-  o(0.7, 1.7, 0.66, C.acero, 2.55, 0, 0.45);
-  o(0.6, 0.9, 0.5, O.madera, 1.6, 0, 3.6, 0.5);
-  o(0.6, 0.9, 0.5, O.madera, 5.4, 0, 3.6, -0.3);
-  for (const [bx, bz] of [[2.0, 0.5], [2.2, 0.8], [1.9, 1.0], [0.5, 4.5], [5.8, 1.6]]) {
+  o(1.6, 1.0, 1.2, O.lona, 1.6, 0, 2.0, 0.2);
+  o(1.8, 0.9, 0.7, O.lonaAzul, 2.0, 0, 0.45);
+  o(0.7, 1.7, 0.66, C.acero, 3.5, 0, 0.36);
+  o(0.6, 0.9, 0.5, O.madera, 3.4, 0, 3.0, 0.5);
+  o(0.6, 0.9, 0.5, O.madera, 6.6, 0, 1.3, -0.3);
+  for (const [bx, bz] of [[3.0, 0.9], [3.3, 1.1], [2.9, 1.3], [0.5, 3.9], [7.8, 3.9], [5.3, 2.9]]) {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.3, 16), O.balde);
     c.position.set(bx, 0.15, bz); c.castShadow = true; hoyGroup.add(c);
   }
@@ -281,9 +281,10 @@ export function crearVisor(root, opciones = {}) {
   const cotas = new THREE.Group();
   model.add(cotas);
   for (const a of depto.ambientes) {
-    const cx = a.x + a.ancho / 2, cz = a.z + a.largo / 2;
+    const [cx, cz] = a.etiqueta;
+    const r = a.rects[0];
     etiqueta(a.corto, "room-label", new THREE.Vector3(cx, 1.2, cz));
-    etiqueta(`${fmt(a.ancho)} × ${fmt(a.largo)} m`, "dim-label", new THREE.Vector3(cx, 0.85, cz));
+    etiqueta(`${fmt(r.ancho)} × ${fmt(r.largo)} m`, "dim-label", new THREE.Vector3(cx, 0.85, cz));
   }
   const cota = (p1, p2, text) => {
     cotas.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), mat.lineaRoja));
@@ -329,9 +330,9 @@ export function crearVisor(root, opciones = {}) {
   }
 
   // ---------- Cámara ----------
-  const vistas = { general: { pos: new THREE.Vector3(center.x + 4.5, 10.5, center.z + 7.5), target: center.clone() } };
+  const vistas = { general: { pos: new THREE.Vector3(center.x + 3.5, 10, center.z + 7.5), target: center.clone() } };
   for (const a of depto.ambientes) {
-    const cx = a.x + a.ancho / 2, cz = a.z + a.largo / 2, r = Math.max(a.ancho, a.largo);
+    const [cx, cz] = a.etiqueta, r = Math.max(a.rects[0].ancho, a.rects[0].largo);
     vistas[a.id] = { pos: new THREE.Vector3(cx + 0.9, 4.6 + r * 0.7, cz + 2.4), target: new THREE.Vector3(cx, 0.3, cz - 0.2) };
   }
   let camAnim = null;
@@ -340,7 +341,7 @@ export function crearVisor(root, opciones = {}) {
     const v = vistas[id];
     if (!v) return;
     ultimaVista = id;
-    const k = camera.aspect < 0.9 ? 1.45 : camera.aspect < 1.3 ? 1.15 : 1; // pantallas angostas: alejar
+    const k = camera.aspect < 0.9 ? 1.05 : camera.aspect < 1.3 ? 1.0 : 0.95; // pantallas angostas: alejar
     const p1 = v.target.clone().add(v.pos.clone().sub(v.target).multiplyScalar(k));
     camAnim = { p0: camera.position.clone(), t0c: controls.target.clone(), p1, t1: v.target.clone(), t0: performance.now(), dur: 1100 };
   }

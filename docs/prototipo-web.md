@@ -25,7 +25,7 @@ python -m http.server 8000
 
 ## Pendientes antes de mostrarlo
 1. **Escaneo real:** procesar el video en KIRI Engine (Gaussian Splatting), limpiar y comprimir en SuperSplat, exportar `.sog` y ponerlo en `web/assets/splat/` (ver `LEEME.md` ahí).
-2. **Medidas con cinta** para reemplazar las estimadas en `depto-data.js`.
+2. **Medidas con cinta** para confirmar las del plano aproximado que ya están en `depto-data.js` (living, dormitorio y baño, 8,97 × 4,64 m por fuera).
 3. **Imágenes "cómo va a quedar"** por ambiente (IA a partir de las fotos reales, sin cambiar medidas ni aberturas). Van en el comparador de la ficha, marcadas como ilustrativas.
 4. Revisión del equipo (pull request) y prueba en un celular real con datos móviles.
 

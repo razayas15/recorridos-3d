@@ -478,5 +478,6 @@ button.link { white-space: nowrap; background: none; border: 0; color: var(--red
 .measures tr.total td { font-weight: 700; border-bottom: 0; }
 .plan-svg svg { width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
-.story-visual.viewer { height: calc(100vh - 160px); min-height: 0; }
+.story-visual.viewer { position: sticky; height: calc(100vh - 160px); min-height: 0; }
 @media (max-width: 860px) { .story-visual.viewer { height: 46vh; } }
+.story-steps .step:last-child { min-height: calc(100vh - 110px); }
