@@ -171,7 +171,7 @@ a { color: inherit; }
   align-items: center;
   gap: 40px;
   padding: 60px var(--pad) 80px;
-  background: radial-gradient(1200px 600px at 85% 20%, #263044 0%, var(--navy) 60%);
+  background: radial-gradient(1200px 600px at 85% 20%, var(--navy-3) 0%, var(--navy) 60%);
   color: #fff;
   overflow: hidden;
 }
@@ -196,7 +196,7 @@ a { color: inherit; }
   letter-spacing: -0.02em;
   margin: 18px 0 22px;
 }
-.hero h1 strong { font-weight: 600; color: #fff; background: linear-gradient(90deg, #fff 55%, #e2283a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero h1 strong { font-weight: 600; color: #fff; background: linear-gradient(90deg, #fff 55%, var(--hl, #e2283a)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .hero p.lead { font-size: 18px; color: #c9cfd8; max-width: 520px; margin: 0 0 32px; }
 
 .search {
@@ -571,3 +571,17 @@ button.link { white-space: nowrap; background: none; border: 0; color: var(--red
 @keyframes intro-sale { to { transform: translateY(-100%); } }
 .intro-lista .intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .con-intro .intro { display: none; } }
+
+/* ---------- Plantilla multi-inmobiliaria ---------- */
+.logo-claro img { background: #fff; padding: 6px 10px; border-radius: 4px; box-sizing: content-box; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.nota-demo { font-size: 13px; color: #5c626c; margin: -8px 0 24px; }
+.offices-1 { grid-template-columns: 1fr; max-width: 640px; }
+.split-reel { grid-template-columns: 5fr 7fr; }
+.reel-wrap { display: grid; place-items: center; }
+.reel-phone { position: relative; width: min(300px, 72vw); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: var(--navy); border: 8px solid #0d1118; box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+.reel-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; border: 0; background: var(--red); color: #fff; font-size: 24px; cursor: pointer; transition: opacity .3s; }
+.reel-phone.on .reel-play { opacity: 0; }
+@media (max-width: 900px) { .split-reel { grid-template-columns: 1fr; } }
+body[data-cliente] .header[data-tema="claro"] .logo:not(.logo-claro) img { background: var(--navy); padding: 6px 10px; border-radius: 4px; box-sizing: content-box; }

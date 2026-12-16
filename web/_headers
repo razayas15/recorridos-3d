@@ -25,3 +25,6 @@
 /tour.html
   ! X-Frame-Options
   Content-Security-Policy: frame-ancestors 'self' https://distefanoweb.com.ar https://www.distefanoweb.com.ar https://*.amaira.com.ar https://*.xintelweb.com https://*.xintel.com.ar
+
+/media/*
+  Cache-Control: public, max-age=604800

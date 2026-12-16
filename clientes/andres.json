@@ -1,0 +1,33 @@
+{
+  "slug": "andres",
+  "nombre": "Andrés Servicios Inmobiliarios",
+  "corto": "Andrés",
+  "rubro": "Servicios inmobiliarios",
+  "fuente": "inmobiliariaandres.com.ar",
+  "web": "https://www.inmobiliariaandres.com.ar",
+  "relevado": "16/12/2026",
+  "logo": "https://static.tokkobroker.com/tfw_images/14138_Andres%20Servicios%20Inmobiliarios/Fondo_transparente_grande.png",
+  "logo_fondo": "claro",
+  "colores": { "fondo": "#0b2236", "fondo2": "#102d47", "fondo3": "#1a3d5e", "acento": "#02568a", "acento2": "#81b8e2", "claro": "#f3f6f9" },
+  "telefono": "11 6149-7986",
+  "tel": "+541161497986",
+  "whatsapp": "5491161497986",
+  "whatsapp_nota": "número de la web, a confirmar que sea WhatsApp",
+  "email": "contacto@inmobiliariaandres.com.ar",
+  "direccion": "Av. Libertador, Pinamar",
+  "zonas": "Pinamar · Pinamar Norte · Ostende · Valeria del Mar",
+  "eyebrow": "Pinamar · alquiler temporario y venta",
+  "titulo": "Elegí tu casa de verano|recorriéndola en 3D.",
+  "bajada": "Casas y departamentos para la temporada en Pinamar, Ostende y Valeria del Mar. Mirá cada ambiente y sus medidas antes de reservar, sin sorpresas al llegar.",
+  "frase": "Reservar a distancia ya no es una apuesta: recorrés la casa, ves cuántos entran en cada cuarto y llegás sabiendo dónde vas a pasar el verano.",
+  "marquee": ["Alquiler temporario", "Temporada de verano", "Venta", "Tasaciones", "Pinamar Norte", "Ostende", "Recorridos 3D"],
+  "ver_todas": "https://www.inmobiliariaandres.com.ar/Alquiler-temporario",
+  "propiedades": [
+    { "op": "Alquiler temporario", "zona": "Pinamar Norte · Martinetas al 500", "titulo": "Casa de 240 m²", "specs": "4 ambientes", "precio": "USD 3.000 a 5.500", "img": "https://static.tokkobroker.com/pictures/10501688_110932314754900145136997485735096557897317299907151624858567577734889877526792.jpg", "url": "https://www.inmobiliariaandres.com.ar/p/10501688-Casa-en-Alquiler-temporario-en-Pinamar-Norte-Martinetas-al-500" },
+    { "op": "Alquiler temporario", "zona": "Barrio Pioneros · Pinamar", "titulo": "Casa de 270 m²", "specs": "4 ambientes", "precio": "USD 6.000 a 10.000", "img": "https://static.tokkobroker.com/pictures/11831744_10978040151177898785212745040623371380310975805084369151472985457903650278009.jpg", "url": "https://www.inmobiliariaandres.com.ar/p/11831744-Casa-en-Alquiler-temporario-en-Pinamar-Barrio-Pioneros-al-100" },
+    { "op": "Alquiler temporario", "zona": "Mar de Ostende", "titulo": "Casa de 80 m²", "specs": "2 ambientes", "precio": "USD 2.000", "img": "https://static.tokkobroker.com/pictures/9486546_18758884856184076586465990905903235567314608628043915196022141666065218761080.jpg", "url": "https://www.inmobiliariaandres.com.ar/p/9486546-Casa-en-Alquiler-temporario-en-Mar-de-ostende-Nuestras-Malvinas-al-300" },
+    { "op": "Alquiler temporario", "zona": "Valeria del Mar", "titulo": "Casa de 140 m²", "specs": "4 ambientes", "precio": "USD 2.500 a 3.600", "img": "https://static.tokkobroker.com/pictures/7636924_92132897940273000481975016868929604649811093822556336817257229300398917801342.jpg", "url": "https://www.inmobiliariaandres.com.ar/p/7636924-Casa-en-Alquiler-temporario-en-Valeria-Del-Mar-Alquiler-casa-en-Valeria-del-Ma" },
+    { "op": "Alquiler temporario", "zona": "Pinamar · Av. del Mar al 1000", "titulo": "Departamento de 35 m²", "specs": "2 ambientes", "precio": "USD 1.200", "img": "https://static.tokkobroker.com/pictures/14448191_68047631172245078322081753060085324495145664069550716797950778534356348951000.jpg", "url": "https://www.inmobiliariaandres.com.ar/p/14448191-Departamento-en-Alquiler-temporario-en-Pinamar-Av-del-mar-al-1000" }
+  ],
+  "modulo": "temporada"
+}

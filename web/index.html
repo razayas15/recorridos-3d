@@ -265,31 +265,6 @@
 
   <script src="vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script type="module">
-    // El visor 3D se carga recién cuando la sección se acerca a la pantalla.
-    const root = document.getElementById("visor-home");
-    const nombres = { hoy: "01 · Hoy", plano: "02 · Medidas", fin: "03 · Cómo va a quedar" };
-    const label = root.querySelector("[data-step-label]");
-    const steps = [...document.querySelectorAll(".story-steps .step")];
-    let visor = null;
-    let capaActual = "hoy";
-    const aplicar = () => { if (!visor) return; visor.capa(capaActual); visor.medidas(capaActual === "plano"); };
-    const cerca = new IntersectionObserver(async ([e]) => {
-      if (!e.isIntersecting) return;
-      cerca.disconnect();
-      const { crearVisor } = await import("./js/visor.js");
-      visor = crearVisor(root, { interactivo: false, autoRotar: true, capa: capaActual, etiquetas: false });
-      aplicar();
-    }, { rootMargin: "800px 0px" });
-    cerca.observe(root);
-    const io = new IntersectionObserver((lista) => lista.forEach((e) => {
-      if (!e.isIntersecting) return;
-      steps.forEach((s) => s.classList.toggle("on", s === e.target));
-      capaActual = e.target.dataset.step;
-      label.textContent = nombres[capaActual];
-      aplicar();
-    }), { rootMargin: "-45% 0px -45% 0px" });
-    steps.forEach((s) => io.observe(s));
-  </script>
+  <script type="module" src="js/landing-visor.js"></script>
 </body>
 </html>
