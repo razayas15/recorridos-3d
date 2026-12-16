@@ -6,15 +6,23 @@
   <title>Distefano · Servicio Inmobiliario Integral · Pinamar y San Bernardo (prototipo)</title>
   <meta name="description" content="Propiedades en venta y alquiler en Pinamar y San Bernardo. Empresa familiar con más de 65 años de experiencia. Ahora con recorridos 3D.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@200;300;400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#161C26">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Distefano · Propiedades en Pinamar y San Bernardo, ahora en 3D">
+  <meta property="og:description" content="Propiedades en venta y alquiler en Pinamar y San Bernardo. Empresa familiar con más de 65 años de experiencia. Ahora con recorridos 3D.">
+  <meta property="og:image" content="img/obra-living-2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fira-sans-200.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/addons/OrbitControls.js",
+        "three/addons/renderers/CSS2DRenderer.js": "./vendor/three/addons/CSS2DRenderer.js",
         "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
       }
     }
@@ -63,7 +71,7 @@
       <div class="hero-stack" aria-hidden="true">
         <figure class="f1" data-speed="0.10"><img src="https://cdn-images.xintelweb.com/upload/dt15920_4.jpg" alt=""><figcaption>La Herradura</figcaption></figure>
         <figure class="f2" data-speed="-0.06"><img src="https://cdn-images.xintelweb.com/upload/b829940501bfb92203547f17397829a3.jpg" alt=""><figcaption>Álamos</figcaption></figure>
-        <figure class="f3" data-speed="0.16"><img src="img/obra-living-2.jpg" alt=""><figcaption>En obra · 3D</figcaption></figure>
+        <figure class="f3" data-speed="0.16"><img src="img/obra-living-2.webp" alt=""><figcaption>En obra · 3D</figcaption></figure>
         <a class="badge-3d" href="ficha.html" tabindex="-1">Recorrer<br>en 3D</a>
       </div>
       <div class="scroll-hint"><i></i>Deslizá</div>
@@ -99,7 +107,7 @@
         </a>
         <a class="card c2 reveal-mask" href="ficha.html" data-delay="1">
           <span class="tag red">Nuevo · 3D</span>
-          <div class="media"><img loading="lazy" src="img/obra-living-3.jpg" alt="Departamento en obra, ambiente principal"></div>
+          <div class="media"><img loading="lazy" src="img/obra-living-3.webp" alt="Departamento en obra, ambiente principal"></div>
           <div class="meta"><div><span class="zone">Pinamar · en obra</span><h3>Departamento en obra</h3><span class="specs">Hoy y cómo va a quedar, con medidas</span></div><span class="price">Ver en 3D →</span></div>
         </a>
         <a class="card c3 reveal-mask" href="https://distefanoweb.com.ar/casa-en-venta-en-alamos-ficha-dt16401" target="_blank" rel="noopener">
@@ -172,8 +180,8 @@
     <section class="section section-claro" id="emprendimientos" data-tema="claro">
       <div class="split">
         <div class="split-media">
-          <div class="media big reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-1.jpg" alt="Obra en construcción, ambiente principal"></div></div>
-          <div class="media small reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-bano.jpg" alt="Baño en obra"></div></div>
+          <div class="media big reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-1.webp" alt="Obra en construcción, ambiente principal"></div></div>
+          <div class="media small reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-bano.webp" alt="Baño en obra"></div></div>
         </div>
         <div>
           <span class="index-num">03 · Emprendimientos</span>
@@ -227,19 +235,28 @@
   <script src="vendor/lenis.min.js" defer></script>
   <script src="js/main.js" defer></script>
   <script type="module">
-    import { crearVisor } from "./js/visor.js";
+    // El visor 3D se carga recién cuando la sección se acerca a la pantalla.
     const root = document.getElementById("visor-home");
-    const visor = crearVisor(root, { interactivo: false, autoRotar: true, capa: "hoy", etiquetas: false });
     const nombres = { hoy: "01 · Hoy", plano: "02 · Medidas", fin: "03 · Cómo va a quedar" };
     const label = root.querySelector("[data-step-label]");
     const steps = [...document.querySelectorAll(".story-steps .step")];
+    let visor = null;
+    let capaActual = "hoy";
+    const aplicar = () => { if (!visor) return; visor.capa(capaActual); visor.medidas(capaActual === "plano"); };
+    const cerca = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      cerca.disconnect();
+      const { crearVisor } = await import("./js/visor.js");
+      visor = crearVisor(root, { interactivo: false, autoRotar: true, capa: capaActual, etiquetas: false });
+      aplicar();
+    }, { rootMargin: "800px 0px" });
+    cerca.observe(root);
     const io = new IntersectionObserver((lista) => lista.forEach((e) => {
       if (!e.isIntersecting) return;
       steps.forEach((s) => s.classList.toggle("on", s === e.target));
-      const capa = e.target.dataset.step;
-      visor.capa(capa);
-      visor.medidas(capa === "plano");
-      label.textContent = nombres[capa];
+      capaActual = e.target.dataset.step;
+      label.textContent = nombres[capaActual];
+      aplicar();
     }), { rootMargin: "-45% 0px -45% 0px" });
     steps.forEach((s) => io.observe(s));
   </script>

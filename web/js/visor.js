@@ -388,14 +388,19 @@ export function crearVisor(root, opciones = {}) {
     camera.fov = camera.aspect < 0.9 ? 55 : 42;
     camera.updateProjectionMatrix();
   }
-  new ResizeObserver(() => { resize(); if (!state.escaneo) ir(ultimaVista); }).observe(host);
+  new ResizeObserver(() => { resize(); if (!state.escaneo) ir(ultimaVista); pedir(); }).observe(host);
   resize();
 
+  // Dibuja solo cuando algo cambia (cámara, animaciones, escaneo): ahorra batería y CPU.
+  let pendiente = 3;
+  const pedir = () => { pendiente = Math.max(pendiente, 2); };
+  controls.addEventListener("change", pedir);
   let enPantalla = true;
-  new IntersectionObserver(([e]) => (enPantalla = e.isIntersecting)).observe(root);
+  new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; if (enPantalla) pedir(); }).observe(root);
   function frame(now) {
     requestAnimationFrame(frame);
     if (!enPantalla || document.hidden) return;
+    if (anim.length || camAnim || state.escaneo) pendiente = Math.max(pendiente, 1);
     for (let i = anim.length - 1; i >= 0; i--) {
       const a = anim[i];
       const t = Math.min(1, Math.max(0, (now - a.t0) / a.dur));
@@ -410,6 +415,8 @@ export function crearVisor(root, opciones = {}) {
       if (k >= 1) camAnim = null;
     }
     controls.update();
+    if (pendiente <= 0) return;
+    pendiente--;
     renderer.render(scene, camera);
     labels.render(scene, camera);
   }
@@ -417,5 +424,9 @@ export function crearVisor(root, opciones = {}) {
   requestAnimationFrame(frame);
 
   function verTecho(v) { state.techo = v; techo.visible = v || state.capa === "plano"; }
-  return { capa, medidas, ir, verTecho, escaneo, maqueta, get estado() { return { ...state }; } };
+  const conDibujo = (fn) => (...args) => { const r = fn(...args); pedir(); if (r && r.then) r.then(pedir, pedir); return r; };
+  return {
+    capa: conDibujo(capa), medidas: conDibujo(medidas), ir: conDibujo(ir), verTecho: conDibujo(verTecho),
+    escaneo: conDibujo(escaneo), maqueta: conDibujo(maqueta), get estado() { return { ...state }; },
+  };
 }

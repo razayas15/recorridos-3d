@@ -31,8 +31,12 @@
   // Frases que se encienden palabra por palabra
   document.querySelectorAll(".enunciado").forEach((el) => {
     const palabras = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", el.textContent.trim());
+    const texto = el.textContent.trim();
     el.textContent = "";
+    const lectura = document.createElement("span");
+    lectura.className = "visually-hidden";
+    lectura.textContent = texto;
+    el.append(lectura);
     palabras.forEach((w, i) => {
       const s = document.createElement("span");
       s.className = "enunciado__p";

@@ -6,15 +6,23 @@
   <title>Departamento en obra en 3D · Pinamar · Distefano (prototipo)</title>
   <meta name="description" content="Recorré en 3D un departamento en obra en Pinamar: cómo está hoy, sus medidas y cómo va a quedar.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@200;300;400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@300;500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#161C26">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Departamento en obra en 3D · Pinamar · Distefano">
+  <meta property="og:description" content="Recorré en 3D un departamento en obra en Pinamar: cómo está hoy, sus medidas y cómo va a quedar.">
+  <meta property="og:image" content="img/obra-living-3.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fira-sans-200.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/addons/OrbitControls.js",
+        "three/addons/renderers/CSS2DRenderer.js": "./vendor/three/addons/CSS2DRenderer.js",
         "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
       }
     }
@@ -97,7 +105,7 @@
         <p class="reveal" data-delay="1">Deslizá para comparar. La foto de la izquierda es real; la de la derecha es una imagen ilustrativa del ambiente terminado.</p>
       </div>
       <div class="compare reveal">
-        <img src="img/obra-living-1.jpg" alt="Ambiente principal hoy, en obra">
+        <img src="img/obra-living-1.webp" alt="Ambiente principal hoy, en obra">
         <div class="after placeholder-after" id="after-slot">
           <div class="after-msg">
             <b>Imagen ilustrativa pendiente</b>
@@ -135,10 +143,10 @@
         </div>
       </div>
       <div class="gallery">
-        <figure class="g1 reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-1.jpg" alt="Ambiente principal en obra"></div><figcaption>Ambiente principal</figcaption></figure>
-        <figure class="g2 reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-bano.jpg" alt="Baño en obra"></div><figcaption>Baño</figcaption></figure>
-        <figure class="g3 reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-3.jpg" alt="Techo de tirantes de madera"></div><figcaption>Tirantes a la vista</figcaption></figure>
-        <figure class="g4 reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-dormitorio.jpg" alt="Dormitorio en obra"></div><figcaption>Dormitorio</figcaption></figure>
+        <figure class="g1 reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-1.webp" alt="Ambiente principal en obra"></div><figcaption>Ambiente principal</figcaption></figure>
+        <figure class="g2 reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-bano.webp" alt="Baño en obra"></div><figcaption>Baño</figcaption></figure>
+        <figure class="g3 reveal-mask"><div class="media"><img loading="lazy" src="img/obra-living-3.webp" alt="Techo de tirantes de madera"></div><figcaption>Tirantes a la vista</figcaption></figure>
+        <figure class="g4 reveal-mask" data-delay="1"><div class="media"><img loading="lazy" src="img/obra-dormitorio.webp" alt="Dormitorio en obra"></div><figcaption>Dormitorio</figcaption></figure>
       </div>
     </section>
 

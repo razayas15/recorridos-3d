@@ -2,10 +2,12 @@ import { crearVisor } from "./visor.js";
 import { depto, superficie, superficieTotal, fmt } from "./depto-data.js";
 
 const root = document.getElementById("viewer");
+document.getElementById("f-sup").textContent = Math.round(superficieTotal());
+// Primero se pinta la página y después se arma el 3D (mejor primera carga en celulares).
+await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const visor = crearVisor(root, { interactivo: true, capa: "hoy", etiquetas: true });
 
 // Datos de cabecera
-document.getElementById("f-sup").textContent = Math.round(superficieTotal());
 
 // Botones de ambientes
 const rooms = root.querySelector(".rooms");

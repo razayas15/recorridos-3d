@@ -46,11 +46,11 @@ export const depto = {
 
   // Fotos reales de hoy (sin datos de ubicación: se les quitó el EXIF)
   fotos: [
-    { src: "img/obra-living-1.jpg", texto: "Ambiente principal, hoy" },
-    { src: "img/obra-living-2.jpg", texto: "Cocina y heladera, hoy" },
-    { src: "img/obra-living-3.jpg", texto: "Techo de tirantes a la vista" },
-    { src: "img/obra-dormitorio.jpg", texto: "Dormitorio, hoy" },
-    { src: "img/obra-bano.jpg", texto: "Baño con desagües listos" },
+    { src: "img/obra-living-1.webp", texto: "Ambiente principal, hoy" },
+    { src: "img/obra-living-2.webp", texto: "Cocina y heladera, hoy" },
+    { src: "img/obra-living-3.webp", texto: "Techo de tirantes a la vista" },
+    { src: "img/obra-dormitorio.webp", texto: "Dormitorio, hoy" },
+    { src: "img/obra-bano.webp", texto: "Baño con desagües listos" },
   ],
 };
 
