@@ -2,7 +2,8 @@ import { crearVisor } from "./visor.js";
 import { depto, superficie, superficieTotal, fmt } from "./depto-data.js";
 
 const root = document.getElementById("viewer");
-document.getElementById("f-sup").textContent = Math.round(superficieTotal());
+const fSup = document.getElementById("f-sup");
+if (fSup) fSup.textContent = Math.round(superficieTotal());
 // Primero se pinta la página y después se arma el 3D (mejor primera carga en celulares).
 await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 const visor = crearVisor(root, { interactivo: true, capa: "hoy", etiquetas: true });
@@ -67,6 +68,7 @@ root.querySelector("[data-medidas]").addEventListener("click", (e) => {
 
 // Tabla de medidas
 const tbody = document.getElementById("tabla-medidas");
+if (tbody) {
 for (const a of depto.ambientes) {
   const tr = document.createElement("tr");
   tr.innerHTML = `<td>${a.nombre}</td><td class="num">${a.medidas}</td><td class="num">${fmt(superficie(a))} m²</td><td><button class="link" data-ver="${a.id}">Ver en 3D</button></td>`;
@@ -82,9 +84,12 @@ tbody.addEventListener("click", (e) => {
   document.getElementById("visor").scrollIntoView({ behavior: "smooth" });
   rooms.querySelector(`[data-room="${b.dataset.ver}"]`)?.click();
 });
+}
 
 // Plano esquemático en SVG (se dibuja con los mismos datos que el 3D)
 (function plano() {
+  const host = document.getElementById("plano-svg");
+  if (!host) return; // la página "tour" no tiene plano
   const W = Math.max(...depto.muros.flatMap((m) => [m.a[0], m.b[0]]));
   const D = Math.max(...depto.muros.flatMap((m) => [m.a[1], m.b[1]]));
   const pad = 0.9, k = 60;
@@ -111,5 +116,5 @@ tbody.addEventListener("click", (e) => {
   s += `<line x1="${sx(0)}" y1="${sz(-0.5)}" x2="${sx(W)}" y2="${sz(-0.5)}" stroke="#a70013"/><text x="${sx(W / 2)}" y="${sz(-0.5) - 8}" text-anchor="middle" font-size="13" fill="#a70013" font-family="Fira Sans">${fmt(W)} m</text>`;
   s += `<line x1="${sx(-0.5)}" y1="${sz(0)}" x2="${sx(-0.5)}" y2="${sz(D)}" stroke="#a70013"/><text x="${sx(-0.5) - 8}" y="${sz(D / 2)}" text-anchor="middle" font-size="13" fill="#a70013" font-family="Fira Sans" transform="rotate(-90 ${sx(-0.5) - 8} ${sz(D / 2)})">${fmt(D)} m</text>`;
   s += `</svg>`;
-  document.getElementById("plano-svg").innerHTML = s;
+  host.innerHTML = s;
 })();
