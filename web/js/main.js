@@ -22,7 +22,10 @@
       const abierto = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(abierto));
     });
-    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }));
   }
 
   // Frases que se encienden palabra por palabra

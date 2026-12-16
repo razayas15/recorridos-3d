@@ -36,14 +36,22 @@ root.querySelectorAll("[data-capa]").forEach((b) => b.addEventListener("click", 
 const placeholder = root.querySelector(".placeholder");
 const loading = root.querySelector(".loading");
 const splatUrl = new URLSearchParams(location.search).get("splat") || depto.splat;
+let vistaPedida = "maqueta";
 async function setVista(v) {
+  vistaPedida = v;
   root.querySelectorAll("[data-vista]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.vista === v)));
   rooms.hidden = v !== "maqueta";
-  if (v === "maqueta") { placeholder.classList.remove("show"); visor.maqueta(); return; }
+  if (v === "maqueta") { placeholder.classList.remove("show"); loading.hidden = true; visor.maqueta(); return; }
   if (!splatUrl) { placeholder.classList.add("show"); return; }
   loading.hidden = false; loading.textContent = "Cargando escaneo 3D…";
-  try { await visor.escaneo(splatUrl); loading.hidden = true; }
-  catch (err) { console.error(err); loading.textContent = "No se pudo cargar el escaneo."; }
+  try {
+    await visor.escaneo(splatUrl);
+    loading.hidden = true;
+    if (vistaPedida !== "escaneo") visor.maqueta(); // se cambió de vista mientras cargaba
+  } catch (err) {
+    console.error(err);
+    loading.textContent = "No se pudo cargar el escaneo.";
+  }
 }
 root.querySelectorAll("[data-vista]").forEach((b) => b.addEventListener("click", () => setVista(b.dataset.vista)));
 root.querySelector("[data-volver]").addEventListener("click", () => setVista("maqueta"));

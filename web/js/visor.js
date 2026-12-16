@@ -294,7 +294,7 @@ export function crearVisor(root, opciones = {}) {
   cota(new THREE.Vector3(W + 0.5, 0, D), new THREE.Vector3(W + 0.5, R, D), `alt. ${fmt(R)} m`);
 
   // ---------- Capas y transiciones ----------
-  const state = { capa: null, medidas: opt.etiquetas, escaneo: false, techo: false };
+  const state = { capa: null, medidas: opt.etiquetas, escaneo: false, techo: false }; // techo oculto para ver el interior desde arriba; verTecho(true) lo muestra
   const anim = [];
   const escalar = (group, show, stagger) => group.children.forEach((c, i) => {
     if (show) c.visible = true;
